@@ -1,7 +1,6 @@
 namespace Models;
 
 using System.ComponentModel.DataAnnotations;
-using Microsoft.AspNetCore.Mvc.Rendering;
 
 public sealed class CelebrityFormViewModel
 {
@@ -21,5 +20,4 @@ public sealed class CelebrityFormViewModel
     [Display(Name = "Имя файла фотографии")]
     public string? ReqPhotoPath { get; set; }
 
-    public IReadOnlyList<SelectListItem> CountryCodes { get; set; } = [];
 }

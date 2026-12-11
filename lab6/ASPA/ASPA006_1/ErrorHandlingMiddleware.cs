@@ -36,5 +36,3 @@ public sealed class ErrorHandlingMiddleware(RequestDelegate next, ILogger<ErrorH
 
     private sealed record ApiProblem(string Type, string Title, int Status, string Detail, string Instance);
 }
-
-public sealed class NotFoundApiException(string message) : Exception(message);

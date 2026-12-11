@@ -10,7 +10,7 @@ public static class CelebritiesErrorHandlerExtensions
             var error = context.Features.Get<IExceptionHandlerFeature>()?.Error;
             var status = error switch
             {
-                FileNotFoundException => StatusCodes.Status404NotFound,
+                FileNotFoundException or NotFoundApiException => StatusCodes.Status404NotFound,
                 ArgumentException => StatusCodes.Status400BadRequest,
                 _ => StatusCodes.Status500InternalServerError,
             };

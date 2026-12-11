@@ -1,0 +1,33 @@
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ASPA007_1", "ASPA007_1\ASPA007_1.csproj", "{917BE016-868A-4DA3-8687-CFA5B61A6773}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DAL_Celebrity_MSSQL", "..\..\lab6\ASPA\DAL_Celebrity_MSSQL\DAL_Celebrity_MSSQL.csproj", "{971A2A0D-D66E-48E1-9B75-5398595E71CC}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DAL_Celebrity", "..\..\lab6\ASPA\DAL_Celebrity\DAL_Celebrity.csproj", "{BF584AF2-93FF-4174-82B5-6C5CE9DD03F3}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{917BE016-868A-4DA3-8687-CFA5B61A6773}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{917BE016-868A-4DA3-8687-CFA5B61A6773}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{917BE016-868A-4DA3-8687-CFA5B61A6773}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{917BE016-868A-4DA3-8687-CFA5B61A6773}.Release|Any CPU.Build.0 = Release|Any CPU
+		{971A2A0D-D66E-48E1-9B75-5398595E71CC}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{971A2A0D-D66E-48E1-9B75-5398595E71CC}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{971A2A0D-D66E-48E1-9B75-5398595E71CC}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{971A2A0D-D66E-48E1-9B75-5398595E71CC}.Release|Any CPU.Build.0 = Release|Any CPU
+		{BF584AF2-93FF-4174-82B5-6C5CE9DD03F3}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{BF584AF2-93FF-4174-82B5-6C5CE9DD03F3}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{BF584AF2-93FF-4174-82B5-6C5CE9DD03F3}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{BF584AF2-93FF-4174-82B5-6C5CE9DD03F3}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+EndGlobal

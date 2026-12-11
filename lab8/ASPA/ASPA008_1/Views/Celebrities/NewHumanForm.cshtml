@@ -5,28 +5,4 @@
 <p class="muted"><a asp-controller="Celebrities" asp-action="Index">← К справочнику</a></p>
 <h1>Новая знаменитость</h1>
 <p class="intro">Заполните карточку. На следующем шаге проверьте сведения перед сохранением.</p>
-<form class="form-card" asp-controller="Celebrities" asp-action="Create" method="post">
-    <div asp-validation-summary="ModelOnly" class="validation-summary-errors" role="alert"></div>
-    <div class="field">
-        <label asp-for="FullName"></label>
-        <input asp-for="FullName" autocomplete="name" />
-        <span asp-validation-for="FullName" class="field-validation-error"></span>
-    </div>
-    <div class="field">
-        <label asp-for="Nationality"></label>
-        <select asp-for="Nationality" asp-items="Model.CountryCodes">
-            <option value="">Выберите страну</option>
-        </select>
-        <span asp-validation-for="Nationality" class="field-validation-error"></span>
-    </div>
-    <div class="field">
-        <label asp-for="ReqPhotoPath"></label>
-        <input asp-for="ReqPhotoPath" placeholder="Chomsky.jpg" />
-        <span class="hint">Укажите имя файла в каталоге фотографий, например Chomsky.jpg.</span>
-        <span asp-validation-for="ReqPhotoPath" class="field-validation-error"></span>
-    </div>
-    <div class="actions">
-        <button class="button" type="submit">Проверить данные</button>
-        <a class="button secondary" asp-controller="Celebrities" asp-action="Index">Отмена</a>
-    </div>
-</form>
+<partial name="_NewCelebrityForm" model="Model" />

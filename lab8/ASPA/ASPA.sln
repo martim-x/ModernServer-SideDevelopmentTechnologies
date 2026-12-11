@@ -4,6 +4,12 @@ VisualStudioVersion = 17.0.31903.59
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ASPA008_1", "ASPA008_1\ASPA008_1.csproj", "{3D26CE46-398C-4B01-A8CF-47E29B9A4C1D}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ANC25_WEBAPI_DLL", "ANC25_WEBAPI_DLL\ANC25_WEBAPI_DLL.csproj", "{31FF8F8F-2B62-41B1-88D1-6BABECE6B4C0}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DAL_Celebrity_MSSQL", "..\..\lab6\ASPA\DAL_Celebrity_MSSQL\DAL_Celebrity_MSSQL.csproj", "{AA42A96D-8FB6-4793-94E6-D3A23BA7488A}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DAL_Celebrity", "..\..\lab6\ASPA\DAL_Celebrity\DAL_Celebrity.csproj", "{3CDCF482-341A-468E-BB3A-0CF84D517AB9}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -14,5 +20,20 @@ Global
 		{3D26CE46-398C-4B01-A8CF-47E29B9A4C1D}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{3D26CE46-398C-4B01-A8CF-47E29B9A4C1D}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{3D26CE46-398C-4B01-A8CF-47E29B9A4C1D}.Release|Any CPU.Build.0 = Release|Any CPU
+		{31FF8F8F-2B62-41B1-88D1-6BABECE6B4C0}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{31FF8F8F-2B62-41B1-88D1-6BABECE6B4C0}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{31FF8F8F-2B62-41B1-88D1-6BABECE6B4C0}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{31FF8F8F-2B62-41B1-88D1-6BABECE6B4C0}.Release|Any CPU.Build.0 = Release|Any CPU
+		{AA42A96D-8FB6-4793-94E6-D3A23BA7488A}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{AA42A96D-8FB6-4793-94E6-D3A23BA7488A}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{AA42A96D-8FB6-4793-94E6-D3A23BA7488A}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{AA42A96D-8FB6-4793-94E6-D3A23BA7488A}.Release|Any CPU.Build.0 = Release|Any CPU
+		{3CDCF482-341A-468E-BB3A-0CF84D517AB9}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{3CDCF482-341A-468E-BB3A-0CF84D517AB9}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{3CDCF482-341A-468E-BB3A-0CF84D517AB9}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{3CDCF482-341A-468E-BB3A-0CF84D517AB9}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
 	EndGlobalSection
 EndGlobal

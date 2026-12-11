@@ -6,7 +6,7 @@
   </PropertyGroup>
   <ItemGroup>
     <ProjectReference Include="../../../lab6/ASPA/DAL_Celebrity/DAL_Celebrity.csproj" />
-    <ProjectReference Include="../../../lab6/ASPA/DAL_Celebrity_MSSQL/DAL_Celebrity_MSSQL.csproj" />
+    <ProjectReference Include="../ANC25_WEBAPI_DLL/ANC25_WEBAPI_DLL.csproj" />
   </ItemGroup>
   <ItemGroup>
     <Content Update="Celebrities.config.json" CopyToOutputDirectory="PreserveNewest" />

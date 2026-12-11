@@ -15,7 +15,7 @@ public static class CelebritiesServiceCollectionExtensions
 
     public static WebApplicationBuilder AddCelebritiesServices(this WebApplicationBuilder builder)
     {
-        builder.Services.AddScoped<IRepository<Celebrity, Lifeevent>>(services =>
+        builder.Services.AddScoped<IRepository>(services =>
         {
             var settings = services.GetRequiredService<IOptions<CelebritiesConfig>>().Value;
             if (string.IsNullOrWhiteSpace(settings.ConnectionString))
@@ -23,6 +23,8 @@ public static class CelebritiesServiceCollectionExtensions
                     "Set Celebrities:ConnectionString in Celebrities.config.json or Celebrities__ConnectionString.");
             return Repository.Create(settings.ConnectionString);
         });
+        builder.Services.AddScoped<IRepository<Celebrity, Lifeevent>>(services => services.GetRequiredService<IRepository>());
+        builder.Services.AddMemoryCache();
         builder.Services.AddSingleton<CountryCodes>();
         builder.Services.AddSingleton<CelebrityTitles>();
         return builder;

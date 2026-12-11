@@ -1,5 +1,4 @@
 using Models;
-using DAL_Celebrity;
 using Microsoft.Extensions.FileProviders;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -12,6 +11,8 @@ app.UseHttpsRedirection();
 app.UseStaticFiles();
 app.UseRouting();
 app.UseCelebritiesErrorHandler("ANC28");
+// П. 3: те же endpoint-ы знаменитостей, событий и фото, что и в ЛР6.
+app.MapCelebrityApi();
 app.UseAuthorization();
 
 var celebrityOptions = app.Services.GetRequiredService<Microsoft.Extensions.Options.IOptions<CelebritiesConfig>>().Value;

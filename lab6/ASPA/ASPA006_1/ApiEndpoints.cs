@@ -101,3 +101,5 @@ public static class ApiEndpoints
         _ => "application/octet-stream",
     };
 }
+
+public sealed class NotFoundApiException(string message) : Exception(message);

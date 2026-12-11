@@ -1,13 +1,17 @@
 using DAL_Celebrity;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.Extensions.Caching.Memory;
+using Microsoft.Extensions.Options;
 using Models;
 
 namespace Controllers;
 
 public sealed class CelebritiesController(
     IRepository<Celebrity, Lifeevent> repository,
-    CountryCodes countryCodes,
-    CelebrityTitles titles) : Controller
+    CelebrityTitles titles,
+    IMemoryCache previews,
+    IOptions<CelebritiesConfig> settings,
+    IWebHostEnvironment environment) : Controller
 {
     public IActionResult Index()
     {
@@ -40,46 +44,75 @@ public sealed class CelebritiesController(
     public IActionResult NewHumanForm()
     {
         ViewData["Title"] = "Новая знаменитость";
-        return View(new CelebrityFormViewModel { CountryCodes = countryCodes.AsSelectList() });
+        return View(new CelebrityFormViewModel());
     }
+
+    private const int MaxPhotoSize = 5 * 1024 * 1024;
 
     [HttpPost]
     [ValidateAntiForgeryToken]
-    public IActionResult Create(CelebrityFormViewModel model)
+    [RequestSizeLimit(MaxPhotoSize + 65536)]
+    public async Task<IActionResult> Create(CelebrityFormViewModel model, IFormFile? upload, CancellationToken cancellationToken)
     {
-        ViewData["Title"] = "Подтверждение добавления";
-        if (!ModelState.IsValid)
+        if (upload is null || upload.Length is <= 0 or > MaxPhotoSize)
+            ModelState.AddModelError(nameof(upload), "Выберите JPEG-фотографию размером до 5 МБ.");
+        if (!ModelState.IsValid || upload is null)
+            return View("NewHumanForm", model);
+
+        using var buffer = new MemoryStream();
+        await upload.CopyToAsync(buffer, cancellationToken);
+        var photo = buffer.ToArray();
+        if (photo.Length < 3 || photo[0] != 0xff || photo[1] != 0xd8 || photo[2] != 0xff)
         {
-            model.CountryCodes = countryCodes.AsSelectList(model.Nationality);
+            ModelState.AddModelError(nameof(upload), "Фотография должна быть в формате JPEG.");
             return View("NewHumanForm", model);
         }
-        model.CountryCodes = countryCodes.AsSelectList(model.Nationality);
-        return View("ConfirmCreate", model);
+
+        // Пп. 6 и 13: до подтверждения данные остаются в черновике, а не в БД или Photos.
+        var token = Guid.NewGuid().ToString("N");
+        var preview = new CelebrityCreatePreview(token, model.FullName.Trim(), model.Nationality.ToUpperInvariant(), photo);
+        previews.Set(token, preview, TimeSpan.FromMinutes(5));
+        return View("ConfirmCreate", preview);
     }
 
     [HttpPost]
     [ValidateAntiForgeryToken]
-    public IActionResult ConfirmCreate(CelebrityFormViewModel model, bool confirm)
+    public async Task<IActionResult> ConfirmCreate(string? token, bool confirm, CancellationToken cancellationToken)
     {
+        CelebrityCreatePreview? preview = null;
+        if (token is not null)
+        {
+            lock (previews)
+            {
+                if (previews.TryGetValue(token, out preview))
+                    previews.Remove(token);
+            }
+        }
         if (!confirm) return RedirectToAction(nameof(Index));
-        if (!ModelState.IsValid)
-        {
-            model.CountryCodes = countryCodes.AsSelectList(model.Nationality);
-            return View("NewHumanForm", model);
-        }
+        if (preview is null) return BadRequest("Предпросмотр истёк или уже подтверждён.");
 
+        var filename = Guid.NewGuid().ToString("N") + ".jpg";
+        var folder = Path.GetFullPath(settings.Value.PhotosFolder, environment.ContentRootPath);
+        var path = Path.Combine(folder, filename);
         var celebrity = new Celebrity
         {
-            FullName = model.FullName.Trim(),
-            Nationality = model.Nationality.ToUpperInvariant(),
-            ReqPhotoPath = NormalizePhotoName(model.ReqPhotoPath),
+            FullName = preview.FullName,
+            Nationality = preview.Nationality,
+            ReqPhotoPath = filename,
         };
-        if (!repository.AddCelebrity(celebrity))
+
+        bool saved = false;
+        try
         {
-            ModelState.AddModelError(string.Empty, "Не удалось сохранить запись.");
-            model.CountryCodes = countryCodes.AsSelectList(model.Nationality);
-            return View("NewHumanForm", model);
+            await System.IO.File.WriteAllBytesAsync(path, preview.Photo, cancellationToken);
+            saved = repository.AddCelebrity(celebrity);
+            if (!saved) return StatusCode(500, "Не удалось сохранить запись.");
         }
+        finally
+        {
+            if (!saved) System.IO.File.Delete(path);
+        }
+
         TempData["Notice"] = "Знаменитость добавлена.";
         return RedirectToAction(nameof(Human), new { id = celebrity.Id });
     }
@@ -96,7 +129,6 @@ public sealed class CelebritiesController(
             FullName = celebrity.FullName,
             Nationality = celebrity.Nationality,
             ReqPhotoPath = celebrity.ReqPhotoPath,
-            CountryCodes = countryCodes.AsSelectList(celebrity.Nationality),
         });
     }
 
@@ -106,10 +138,7 @@ public sealed class CelebritiesController(
     {
         if (model.Id is null || model.Id < 1) return BadRequest();
         if (!ModelState.IsValid)
-        {
-            model.CountryCodes = countryCodes.AsSelectList(model.Nationality);
             return View("Edit", model);
-        }
         var updated = new Celebrity
         {
             Id = model.Id.Value,

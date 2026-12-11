@@ -1,0 +1,27 @@
+@model CelebrityFormViewModel
+@inject CountryCodes Countries
+
+@* П. 13: форма вынесена в partial; прежде она была inline-формой на Tag Helpers. *@
+@using (Html.BeginForm("Create", "Celebrities", routeValues: null, FormMethod.Post, antiforgery: true, htmlAttributes: new { enctype = "multipart/form-data", @class = "form-card" }))
+{
+    <div asp-validation-summary="ModelOnly" class="validation-summary-errors" role="alert"></div>
+    <div class="field">
+        <label asp-for="FullName"></label>
+        <input asp-for="FullName" autocomplete="name" />
+        <span asp-validation-for="FullName" class="field-validation-error"></span>
+    </div>
+    <div class="field">
+        <label asp-for="Nationality"></label>
+        @Html.DropDownList("Nationality", Countries.AsSelectList(Model.Nationality), "Выберите страну")
+        <span asp-validation-for="Nationality" class="field-validation-error"></span>
+    </div>
+    <div class="field">
+        <label for="upload">Фотография</label>
+        <input id="upload" name="upload" type="file" accept="image/jpeg" required />
+        @Html.ValidationMessage("upload")
+    </div>
+    <div class="actions">
+        <button class="button" type="submit">Проверить данные</button>
+        <a class="button secondary" asp-controller="Celebrities" asp-action="Index">Отмена</a>
+    </div>
+}

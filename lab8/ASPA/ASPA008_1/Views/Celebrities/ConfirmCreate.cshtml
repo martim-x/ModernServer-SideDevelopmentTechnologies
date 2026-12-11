@@ -1,4 +1,4 @@
-@model CelebrityFormViewModel
+@model CelebrityCreatePreview
 @{
     ViewData["Title"] ??= "Подтверждение добавления";
 }
@@ -6,17 +6,14 @@
 <h1>Подтвердите добавление</h1>
 <div class="form-card">
     <div class="profile">
-        <div>@Html.CelebrityPhotoTag(Model.ReqPhotoPath, Model.FullName)</div>
+        <img class="celebrity-photo" src="data:image/jpeg;base64,@Convert.ToBase64String(Model.Photo)" alt="@Model.FullName" />
         <dl>
             <dt>Полное имя</dt><dd>@Model.FullName</dd>
             <dt>Код страны</dt><dd>@Model.Nationality</dd>
-            <dt>Фотография</dt><dd>@(Model.ReqPhotoPath ?? "Не указана")</dd>
         </dl>
     </div>
     <form asp-controller="Celebrities" asp-action="ConfirmCreate" method="post">
-        <input asp-for="FullName" type="hidden" />
-        <input asp-for="Nationality" type="hidden" />
-        <input asp-for="ReqPhotoPath" type="hidden" />
+        <input name="token" type="hidden" value="@Model.Token" />
         <div asp-validation-summary="ModelOnly" class="validation-summary-errors" role="alert"></div>
         <div class="actions">
             <button class="button" type="submit" name="confirm" value="true">Подтвердить и сохранить</button>
