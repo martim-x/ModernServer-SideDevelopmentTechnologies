@@ -1,0 +1,28 @@
+@model CelebrityEventsViewModel
+@{
+    ViewData["Title"] ??= $"События: {Model.Celebrity.FullName}";
+}
+<p class="muted"><a asp-controller="Celebrities" asp-action="Human" asp-route-id="@Model.Celebrity.Id">← К карточке знаменитости</a></p>
+<h1>События жизни</h1>
+<p class="intro">@Model.Celebrity.FullName · @Model.Celebrity.Nationality</p>
+<section class="panel">
+    @if (Model.Lifeevents.Count > 0)
+    {
+        <ol class="event-list">
+            @foreach (var item in Model.Lifeevents)
+            {
+                <li>
+                    @if (item.Date is DateTime date)
+                    {
+                        <time datetime="@date.ToString("yyyy-MM-dd")">@date.ToString("d")</time><span> — </span>
+                    }
+                    @item.Description
+                </li>
+            }
+        </ol>
+    }
+    else
+    {
+        <p class="muted">Для этой знаменитости пока нет событий.</p>
+    }
+</section>

@@ -1,0 +1,54 @@
+@model CelebrityDetailsViewModel
+@{
+    ViewData["Title"] ??= Model.Celebrity.FullName;
+}
+<p class="muted"><a asp-controller="Celebrities" asp-action="Index">← К справочнику</a></p>
+<section class="profile">
+    <div>
+        @Html.CelebrityPhotoTag(Model.Celebrity.ReqPhotoPath, Model.Celebrity.FullName)
+    </div>
+    <div>
+        <p class="meta">Знаменитость · @Model.Celebrity.Nationality</p>
+        <h1>@Model.Celebrity.FullName</h1>
+        <div class="actions">
+            <a class="button secondary" asp-controller="Celebrities" asp-action="LifeEvents" asp-route-id="@Model.Celebrity.Id">События</a>
+            <a class="button secondary" asp-controller="Celebrities" asp-action="Edit" asp-route-id="@Model.Celebrity.Id">Изменить</a>
+            <a class="button danger" asp-controller="Celebrities" asp-action="DeleteConfirmation" asp-route-id="@Model.Celebrity.Id">Удалить</a>
+        </div>
+        <h2>События жизни</h2>
+        @if (Model.Lifeevents.Count > 0)
+        {
+            <ol class="event-list">
+                @foreach (var item in Model.Lifeevents)
+                {
+                    <li>
+                        @if (item.Date is DateTime date)
+                        {
+                            <time datetime="@date.ToString("yyyy-MM-dd")">@date.ToString("d")</time><span> — </span>
+                        }
+                        @item.Description
+                    </li>
+                }
+            </ol>
+        }
+        else
+        {
+            <p class="muted">События пока не добавлены.</p>
+        }
+        <h2>Справочные ссылки</h2>
+        @if (Model.WikiReferences.Count > 0)
+        {
+            <ul class="reference-list">
+                @foreach (var reference in Model.WikiReferences)
+                {
+                    <li><a href="@reference.Value" target="_blank" rel="noopener noreferrer">@reference.Key</a></li>
+                }
+            </ul>
+        }
+        else
+        {
+            <p class="muted">Ссылки Википедии сейчас недоступны.</p>
+        }
+        <p class="panel"><strong>Facebook:</strong> @(Model.FacebookInfo ?? "Сведения не найдены.")</p>
+    </div>
+</section>

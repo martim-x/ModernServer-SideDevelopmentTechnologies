@@ -1,0 +1,11 @@
+$kind: http-request
+name: 27.4 DELETE /Celebrities/1000 — 404
+url: "{{base2}}/Celebrities/1000"
+method: DELETE
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('status 404', () => pm.response.to.have.status(404));
+      pm.test('message', () => pm.expect(pm.response.json()).to.eql('Delete by Id:DELETE /Celebrities error, Id = 1000'));
+    language: text/javascript
+order: 5000

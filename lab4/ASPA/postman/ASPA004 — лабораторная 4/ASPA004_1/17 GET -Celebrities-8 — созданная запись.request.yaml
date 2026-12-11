@@ -1,0 +1,11 @@
+$kind: http-request
+name: 17 GET /Celebrities/8 — созданная запись
+url: "{{base1}}/Celebrities/8"
+method: GET
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('status 200', () => pm.response.to.have.status(200));
+      pm.test('id = 8 and Ada', () => { const c = pm.response.json(); pm.expect(c.id).to.eql(8); pm.expect(c.firstname).to.eql('Ada'); });
+    language: text/javascript
+order: 6000

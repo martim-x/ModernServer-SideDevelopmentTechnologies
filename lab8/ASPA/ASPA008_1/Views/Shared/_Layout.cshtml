@@ -1,0 +1,84 @@
+@{
+    var pageTitle = ViewData["Title"] as string ?? "Celebrities";
+}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@pageTitle · Celebrities Dictionary</title>
+    <style>
+        :root{color-scheme:light;--ink:#202c32;--muted:#66757b;--paper:#f6f4ed;--card:#fffefa;--line:#e2dfd3;--accent:#1c5960;--gold:#c29a55;--danger:#9e3e34}
+        *{box-sizing:border-box}
+        body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+        a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:3px}
+        a:hover{color:#113d43}
+        .shell{max-width:1120px;margin:0 auto;padding:0 1.25rem}
+        .masthead{background:var(--card);border-bottom:1px solid var(--line)}
+        .topbar{min-height:82px;display:flex;align-items:center;justify-content:space-between;gap:1rem}
+        .brand{display:flex;align-items:center;gap:.8rem;color:var(--ink);font-family:Georgia,"Times New Roman",serif;font-size:1.2rem;font-weight:700;text-decoration:none}
+        .brand-mark{width:42px;height:42px;display:grid;place-items:center;border:1px solid var(--gold);border-radius:50%;color:#805f2e;font-size:1.2rem}
+        nav{display:flex;gap:.5rem;flex-wrap:wrap}
+        nav a{padding:.5rem .8rem;border-radius:999px;text-decoration:none;color:var(--muted)}
+        nav a:hover{background:#edf2ef;color:var(--accent)}
+        main{min-height:calc(100vh - 150px);padding:2rem 0 3rem}
+        h1,h2,h3{font-family:Georgia,"Times New Roman",serif;line-height:1.2}
+        h1{margin:.2rem 0 1.25rem;font-size:clamp(1.8rem,4vw,2.5rem)}
+        h2{margin:1.8rem 0 .8rem;font-size:1.45rem}
+        .intro{color:var(--muted);max-width:70ch}
+        .toolbar{display:flex;justify-content:space-between;align-items:center;gap:1rem;margin:1.25rem 0}
+        .button{display:inline-flex;align-items:center;justify-content:center;gap:.4rem;padding:.65rem 1rem;border:1px solid var(--accent);border-radius:.5rem;background:var(--accent);color:#fff;font:inherit;font-weight:650;text-decoration:none;cursor:pointer}
+        .button:hover{background:#12464c;color:#fff}
+        .button.secondary{background:transparent;color:var(--accent)}
+        .button.danger{border-color:var(--danger);background:var(--danger)}
+        .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:1rem}
+        .card{overflow:hidden;border:1px solid var(--line);border-radius:.8rem;background:var(--card);box-shadow:0 3px 14px #24353b0a}
+        .card-body{padding:1rem}
+        .person-card{color:inherit;text-decoration:none}
+        .person-card .card-body{font-family:Georgia,"Times New Roman",serif;font-size:1.05rem;font-weight:700}
+        .celebrity-photo{display:block;width:100%;height:220px;object-fit:cover;background:#eeece4}
+        .profile-photo{width:min(100%,360px);height:auto;max-height:440px;object-fit:cover;border-radius:.65rem;border:1px solid var(--line)}
+        .profile{display:grid;grid-template-columns:minmax(220px,360px) 1fr;gap:2rem;align-items:start}
+        .meta{color:var(--muted)}
+        .panel{padding:1.1rem 1.25rem;border:1px solid var(--line);border-radius:.75rem;background:var(--card)}
+        .event-list,.reference-list{padding-left:1.25rem}
+        .event-list li,.reference-list li{margin:.55rem 0}
+        .form-card{max-width:720px;padding:1.4rem;border:1px solid var(--line);border-radius:.8rem;background:var(--card)}
+        .field{margin:1rem 0}
+        .field label{display:block;margin-bottom:.35rem;font-weight:650}
+        input,select{width:100%;max-width:100%;padding:.65rem .75rem;border:1px solid #b9c4c2;border-radius:.45rem;background:white;color:var(--ink);font:inherit}
+        input:focus,select:focus{outline:3px solid #1c596033;border-color:var(--accent)}
+        .hint,.muted{color:var(--muted);font-size:.92rem}
+        .validation-summary-errors,.field-validation-error{color:var(--danger)}
+        .validation-summary-errors ul{margin:.4rem 0;padding-left:1.25rem}
+        .actions{display:flex;flex-wrap:wrap;gap:.65rem;margin-top:1.2rem}
+        .notice{margin:0 0 1.2rem;padding:.75rem 1rem;border-left:4px solid var(--gold);border-radius:.35rem;background:#fff8e9}
+        .footer{padding:1rem 0;border-top:1px solid var(--line);background:var(--card);color:var(--muted);font-size:.9rem}
+        @@media(max-width:680px){.topbar{align-items:flex-start;flex-direction:column;padding:1rem 0}.profile{grid-template-columns:1fr}.profile-photo{width:100%;max-width:420px}.toolbar{align-items:flex-start;flex-direction:column}}
+    </style>
+</head>
+<body>
+<header class="masthead">
+    <div class="shell topbar">
+        <a class="brand" asp-controller="Celebrities" asp-action="Index">
+            <span class="brand-mark" aria-hidden="true">CD</span>
+            <span>Celebrities Dictionary Internet Service</span>
+        </a>
+        <nav aria-label="Основная навигация">
+            <a asp-controller="Celebrities" asp-action="Index">Home</a>
+            <a asp-controller="Celebrities" asp-action="AllLifeEvents">Life Events</a>
+        </nav>
+    </div>
+</header>
+<main class="shell">
+    @if (TempData["Notice"] is string notice)
+    {
+        <p class="notice" role="status">@notice</p>
+    }
+    @RenderBody()
+</main>
+<footer class="footer">
+    <div class="shell">Copyright 6STU Development</div>
+</footer>
+</body>
+</html>

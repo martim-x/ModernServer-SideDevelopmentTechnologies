@@ -1,0 +1,29 @@
+@model IEnumerable<Celebrity>
+@{
+    ViewData["Title"] ??= "Знаменитости";
+}
+<div class="toolbar">
+    <div>
+        <h1>Знаменитости</h1>
+        <p class="intro">Биографический справочник: фотографии, сведения о людях и важные события их жизни.</p>
+    </div>
+    <a class="button" asp-controller="Celebrities" asp-action="NewHumanForm">＋ Добавить знаменитость</a>
+</div>
+@if (Model.Any())
+{
+    <section class="grid" aria-label="Фотографии знаменитостей">
+        @foreach (var person in Model)
+        {
+            <a class="card person-card" asp-controller="Celebrities" asp-action="Human" asp-route-id="@person.Id">
+                @Html.CelebrityPhotoTag(person.ReqPhotoPath, person.FullName)
+                <span class="card-body">@person.FullName</span>
+            </a>
+        }
+    </section>
+}
+else
+{
+    <div class="panel">
+        <p>Пока нет записей. Добавьте первую знаменитость, чтобы начать справочник.</p>
+    </div>
+}

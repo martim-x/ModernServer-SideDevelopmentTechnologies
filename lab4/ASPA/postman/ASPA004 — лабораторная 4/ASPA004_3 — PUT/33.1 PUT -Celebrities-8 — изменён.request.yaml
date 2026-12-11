@@ -1,0 +1,21 @@
+$kind: http-request
+name: 33.1 PUT /Celebrities/8 — изменён
+url: "{{base3}}/Celebrities/8"
+method: PUT
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+        "firstname": "Updated",
+        "surname": "Updated",
+        "photoPath": "/Photo/Updated.jpg"
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('status 200', () => pm.response.to.have.status(200));
+      pm.test('id = 8 and Updated', () => { const c = pm.response.json(); pm.expect(c.id).to.eql(8); pm.expect(c.firstname).to.eql('Updated'); });
+    language: text/javascript
+order: 2000

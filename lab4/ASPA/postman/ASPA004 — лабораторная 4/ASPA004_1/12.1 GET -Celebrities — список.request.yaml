@@ -1,0 +1,13 @@
+$kind: http-request
+name: 12.1 GET /Celebrities — список
+url: "{{base1}}/Celebrities"
+method: GET
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('status 200', () => pm.response.to.have.status(200));
+      const list = pm.response.json();
+      pm.test('array of celebrities', () => pm.expect(list).to.be.an('array').with.length.at.least(7));
+      pm.test('first is Chomsky', () => pm.expect(list[0].surname).to.eql('Chomsky'));
+    language: text/javascript
+order: 1000

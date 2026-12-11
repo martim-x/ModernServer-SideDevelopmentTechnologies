@@ -1,0 +1,36 @@
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DAL_Celebrity", "DAL_Celebrity\DAL_Celebrity.csproj", "{8819A2F1-AE53-47ED-9309-4969A30278C3}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DAL_Celebrity_MSSQL", "DAL_Celebrity_MSSQL\DAL_Celebrity_MSSQL.csproj", "{C17D48E0-B2C7-4DED-82C5-D39C9C56B5E6}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DAL_Celebrity_MSSQL_Test", "DAL_Celebrity_MSSQL_Test\DAL_Celebrity_MSSQL_Test.csproj", "{62CE8194-01F4-491E-8836-11E761DDA93B}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ASPA006_1", "ASPA006_1\ASPA006_1.csproj", "{CCB53988-0D59-4C4D-BCC4-E1A85E30A849}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{8819A2F1-AE53-47ED-9309-4969A30278C3}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{8819A2F1-AE53-47ED-9309-4969A30278C3}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{8819A2F1-AE53-47ED-9309-4969A30278C3}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{8819A2F1-AE53-47ED-9309-4969A30278C3}.Release|Any CPU.Build.0 = Release|Any CPU
+		{C17D48E0-B2C7-4DED-82C5-D39C9C56B5E6}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{C17D48E0-B2C7-4DED-82C5-D39C9C56B5E6}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{C17D48E0-B2C7-4DED-82C5-D39C9C56B5E6}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{C17D48E0-B2C7-4DED-82C5-D39C9C56B5E6}.Release|Any CPU.Build.0 = Release|Any CPU
+	{62CE8194-01F4-491E-8836-11E761DDA93B}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+	{62CE8194-01F4-491E-8836-11E761DDA93B}.Debug|Any CPU.Build.0 = Debug|Any CPU
+	{62CE8194-01F4-491E-8836-11E761DDA93B}.Release|Any CPU.ActiveCfg = Release|Any CPU
+	{62CE8194-01F4-491E-8836-11E761DDA93B}.Release|Any CPU.Build.0 = Release|Any CPU
+	{CCB53988-0D59-4C4D-BCC4-E1A85E30A849}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+	{CCB53988-0D59-4C4D-BCC4-E1A85E30A849}.Debug|Any CPU.Build.0 = Debug|Any CPU
+	{CCB53988-0D59-4C4D-BCC4-E1A85E30A849}.Release|Any CPU.ActiveCfg = Release|Any CPU
+	{CCB53988-0D59-4C4D-BCC4-E1A85E30A849}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+EndGlobal

@@ -1,0 +1,11 @@
+$kind: http-request
+name: 27.2 DELETE /Celebrities/9 — удалён
+url: "{{base2}}/Celebrities/9"
+method: DELETE
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('status 200', () => pm.response.to.have.status(200));
+      pm.test('deleted message', () => pm.expect(pm.response.json()).to.eql('Celebrity with Id = 9 deleted'));
+    language: text/javascript
+order: 3000

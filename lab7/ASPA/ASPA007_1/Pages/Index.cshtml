@@ -1,0 +1,42 @@
+@page
+@model GalleryModel
+<!DOCTYPE html>
+<html lang="ru">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Знаменитости</title>
+<style>
+    body{font:16px/1.5 system-ui,sans-serif;color:#29251f;margin:2rem}
+    main{max-width:1100px;margin:auto}
+    .gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:1rem}
+    figure{margin:0;padding:.6rem;border:1px solid #e4d9c7;border-radius:.5rem}
+    figure img{display:block;width:100%;height:180px;object-fit:cover;border-radius:.3rem}
+    figcaption{margin-top:.4rem}
+    .add{display:inline-flex;align-items:center;gap:.65rem;margin:0 0 1.25rem;color:#6a4b1f;text-decoration:none;font-weight:600}
+    .add svg{width:76px;height:76px;flex:none}
+</style></head>
+<body>
+<main>
+<h1>Знаменитости</h1>
+<a class="add" asp-page="New" aria-label="Добавить знаменитость">
+    <svg viewBox="0 0 100 100" role="img" aria-labelledby="add-title">
+        <title id="add-title">Бриллиант — добавить знаменитость</title>
+        <circle cx="50" cy="50" r="47" fill="#c5a36c" stroke="#80633d" stroke-width="2" />
+        <circle cx="50" cy="50" r="40" fill="#f8f3e9" stroke="#80633d" stroke-width="1.5" />
+        <path d="M20 41 31 28h38l11 13-30 32z" fill="#fff" stroke="#80633d" stroke-width="2.5" stroke-linejoin="round" />
+        <path d="m20 41 20 0 10 32M80 41H60L50 73M31 28l9 13 10-13 10 13 9-13M40 41h20" fill="none" stroke="#80633d" stroke-width="1.5" />
+    </svg>
+    <span>Добавить знаменитость</span>
+</a>
+<section class="gallery" aria-label="Все фотографии знаменитостей">
+@foreach (var person in Model.People)
+{
+    <figure>
+        <a asp-page="Photo" asp-route-id="@person.Id">
+            <img src="@Model.Photos.Url(person.ReqPhotoPath)" alt="@person.FullName" width="140">
+        </a>
+        <figcaption>@person.FullName</figcaption>
+    </figure>
+}
+</section>
+</main>
+</body>
+</html>

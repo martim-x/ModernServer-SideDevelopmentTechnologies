@@ -1,0 +1,26 @@
+@model CelebrityFormViewModel
+@{
+    ViewData["Title"] ??= "Подтверждение добавления";
+}
+<p class="muted"><a asp-controller="Celebrities" asp-action="NewHumanForm">← Вернуться к форме</a></p>
+<h1>Подтвердите добавление</h1>
+<div class="form-card">
+    <div class="profile">
+        <div>@Html.CelebrityPhotoTag(Model.ReqPhotoPath, Model.FullName)</div>
+        <dl>
+            <dt>Полное имя</dt><dd>@Model.FullName</dd>
+            <dt>Код страны</dt><dd>@Model.Nationality</dd>
+            <dt>Фотография</dt><dd>@(Model.ReqPhotoPath ?? "Не указана")</dd>
+        </dl>
+    </div>
+    <form asp-controller="Celebrities" asp-action="ConfirmCreate" method="post">
+        <input asp-for="FullName" type="hidden" />
+        <input asp-for="Nationality" type="hidden" />
+        <input asp-for="ReqPhotoPath" type="hidden" />
+        <div asp-validation-summary="ModelOnly" class="validation-summary-errors" role="alert"></div>
+        <div class="actions">
+            <button class="button" type="submit" name="confirm" value="true">Подтвердить и сохранить</button>
+            <button class="button secondary" type="submit" name="confirm" value="false">Отменить</button>
+        </div>
+    </form>
+</div>

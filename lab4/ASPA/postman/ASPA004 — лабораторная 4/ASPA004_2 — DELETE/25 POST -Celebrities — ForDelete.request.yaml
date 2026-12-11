@@ -1,0 +1,21 @@
+$kind: http-request
+name: 25 POST /Celebrities — ForDelete
+url: "{{base2}}/Celebrities"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+        "firstname": "ForDelete",
+        "surname": "ForDelete",
+        "photoPath": "/Photo/ForDelete.jpg"
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('status 200', () => pm.response.to.have.status(200));
+      pm.test('id = 9', () => pm.expect(pm.response.json().id).to.eql(9));
+    language: text/javascript
+order: 1000

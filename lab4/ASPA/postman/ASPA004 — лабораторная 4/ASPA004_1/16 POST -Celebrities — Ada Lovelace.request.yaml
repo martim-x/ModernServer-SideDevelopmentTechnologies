@@ -1,0 +1,22 @@
+$kind: http-request
+name: 16 POST /Celebrities — Ada Lovelace
+url: "{{base1}}/Celebrities"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+        "firstname": "Ada",
+        "surname": "Lovelace",
+        "photoPath": "/Photo/Lovelace.jpg"
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('status 200', () => pm.response.to.have.status(200));
+      pm.test('id = 8', () => pm.expect(pm.response.json().id).to.eql(8));
+      pm.test('firstname = Ada', () => pm.expect(pm.response.json().firstname).to.eql('Ada'));
+    language: text/javascript
+order: 5000

@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../../lab6/ASPA/DAL_Celebrity/DAL_Celebrity.csproj" />
+    <ProjectReference Include="../../../lab6/ASPA/DAL_Celebrity_MSSQL/DAL_Celebrity_MSSQL.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Update="Celebrities.config.json" CopyToOutputDirectory="PreserveNewest" />
+    <Content Update="CountryCodes/iso3166-1-alpha2-country-codes.json" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="Photos\**\*" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

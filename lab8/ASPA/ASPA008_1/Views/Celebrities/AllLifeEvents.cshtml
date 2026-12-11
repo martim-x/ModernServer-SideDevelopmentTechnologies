@@ -1,0 +1,36 @@
+@model AllLifeEventsViewModel
+@{
+    ViewData["Title"] ??= "События жизни";
+}
+<h1>Life Events</h1>
+<p class="intro">Хронология событий знаменитостей из справочника.</p>
+@if (Model.Lifeevents.Count > 0)
+{
+    <section class="panel">
+        <ol class="event-list">
+            @foreach (var item in Model.Lifeevents.OrderBy(item => item.Date).ThenBy(item => item.Id))
+            {
+                <li>
+                    @if (item.Date is DateTime date)
+                    {
+                        <time datetime="@date.ToString("yyyy-MM-dd")">@date.ToString("d")</time><span> — </span>
+                    }
+                    @item.Description
+                    <span class="muted"> — </span>
+                    @if (Model.CelebritiesById.TryGetValue(item.CelebrityId, out var name))
+                    {
+                        <a asp-controller="Celebrities" asp-action="Human" asp-route-id="@item.CelebrityId">@name</a>
+                    }
+                    else
+                    {
+                        <span class="muted">Знаменитость удалена</span>
+                    }
+                </li>
+            }
+        </ol>
+    </section>
+}
+else
+{
+    <div class="panel"><p>События пока не добавлены.</p></div>
+}

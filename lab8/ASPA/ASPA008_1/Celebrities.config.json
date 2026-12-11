@@ -1,0 +1,8 @@
+{
+  "Celebrities": {
+    "PhotosRequestPath": "/Photos",
+    "PhotosFolder": "Photos",
+    "ConnectionString": "",
+    "ISO3166Alpha2Path": "CountryCodes/iso3166-1-alpha2-country-codes.json"
+  }
+}

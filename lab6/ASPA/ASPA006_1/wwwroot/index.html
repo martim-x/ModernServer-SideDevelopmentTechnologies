@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Знаменитости и события</title>
+  <style>
+    body { margin: 8px; color: #242424; background: white; }
+    .gallery { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 4px; }
+    .photo { padding: 0; border: 2px solid #838383; background: white; cursor: pointer; }
+    .photo img { display: block; height: 100px; max-width: calc(100vw - 24px); object-fit: contain; }
+    .photo:focus-visible { outline: 2px solid #2853a4; outline-offset: 2px; }
+    .photo[aria-pressed="true"] { border-color: #2853a4; }
+    #events { margin-top: 12px; }
+    table { text-align: left; }
+    td { padding: 2px 6px 2px 0; vertical-align: top; }
+    td:nth-child(2) { white-space: nowrap; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Celebrities</h1>
+    <p id="status" role="status" hidden></p>
+    <!-- П. 18: галерея фотографий без карточек и подписей под снимками. -->
+    <section id="celebrities" class="gallery" aria-label="Знаменитости"></section>
+    <!-- П. 19: после одиночного клика появляются строки событий под фотографиями. -->
+    <section id="events" aria-live="polite" aria-label="События">
+      <p id="events-status" hidden></p>
+      <table id="events-table" hidden aria-label="Имя, дата и описание события">
+        <tbody id="events-list"></tbody>
+      </table>
+    </section>
+  </main>
+  <script>
+    const gallery = document.querySelector('#celebrities');
+    const status = document.querySelector('#status');
+    let selectedPhoto;
+    let lastRequest = 0;
+    const escapeHtml = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+    async function loadCelebrities() {
+      try {
+        const response = await fetch('/api/Celebrities/');
+        if (!response.ok) throw new Error(`API вернул ${response.status}`);
+        const celebrities = await response.json();
+        gallery.innerHTML = celebrities.map(person => `
+          <button class="photo" type="button" aria-pressed="false" data-id="${person.id}" data-name="${escapeHtml(person.fullName)}">
+            <img src="${person.reqPhotoPath ? '/api/Celebrities/photo/' + encodeURIComponent(person.reqPhotoPath) : '/images/no-photo.svg'}"
+                 alt="${escapeHtml(person.fullName)}" onerror="this.onerror=null;this.src='/images/no-photo.svg'">
+          </button>`).join('');
+      } catch (error) {
+        status.textContent = `Не удалось загрузить список: ${error.message}`;
+        status.hidden = false;
+      }
+    }
+
+    gallery.addEventListener('click', event => {
+      const photo = event.target.closest('.photo');
+      if (!photo) return;
+      selectedPhoto?.setAttribute('aria-pressed', 'false');
+      selectedPhoto = photo;
+      photo.setAttribute('aria-pressed', 'true');
+      loadEvents(photo);
+    });
+
+    async function loadEvents(photo) {
+      const request = ++lastRequest;
+      const table = document.querySelector('#events-table');
+      const list = document.querySelector('#events-list');
+      const message = document.querySelector('#events-status');
+      table.hidden = true;
+      message.hidden = false;
+      message.textContent = 'Загрузка…';
+      try {
+        const response = await fetch(`/api/Lifeevents/Celebrities/${photo.dataset.id}`);
+        if (!response.ok) throw new Error(`API вернул ${response.status}`);
+        const events = await response.json();
+        if (request !== lastRequest) return;
+        list.innerHTML = events.map(item => `
+          <tr>
+            <td>${escapeHtml(photo.dataset.name)}</td>
+            <td>${item.date ? escapeHtml(item.date) : 'Дата не указана'}</td>
+            <td>${escapeHtml(item.description)}</td>
+          </tr>`).join('');
+        message.hidden = events.length > 0;
+        if (!events.length) message.textContent = 'Для этой знаменитости пока нет событий.';
+        table.hidden = events.length === 0;
+      } catch (error) {
+        if (request === lastRequest) {
+          message.textContent = `Не удалось загрузить события: ${error.message}`;
+        }
+      }
+    }
+
+    loadCelebrities();
+  </script>
+</body>
+</html>

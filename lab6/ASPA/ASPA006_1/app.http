@@ -1,0 +1,76 @@
+@hp=http://localhost:5204
+@capi=/api/Celebrities
+@lapi=/api/Lifeevents
+
+### Все знаменитости
+GET {{hp}}{{capi}}/
+
+### Знаменитость по ID
+GET {{hp}}{{capi}}/7
+
+### Знаменитость по ID события
+GET {{hp}}{{capi}}/Lifeevents/7
+
+### Удалить знаменитость
+DELETE {{hp}}{{capi}}/4
+
+### Добавить знаменитость
+# @name createCelebrity
+POST {{hp}}{{capi}}/
+Content-Type: application/json
+
+{
+  "fullName": "Ершов Андрей",
+  "nationality": "RU",
+  "reqPhotoPath": "Ershov.jpg"
+}
+
+### Изменить знаменитость
+# П. 17: в примере был PUT /13; берём фактический ID из createCelebrity.
+PUT {{hp}}{{capi}}/{{createCelebrity.response.body.$.id}}
+Content-Type: application/json
+
+{
+  "fullName": "Ершов Андрей Петрович",
+  "nationality": "RU",
+  "reqPhotoPath": "Ershov.jpg"
+}
+
+### Фото по имени файла
+GET {{hp}}{{capi}}/photo/Chomsky.jpg
+
+### Все события
+GET {{hp}}{{lapi}}/
+
+### Событие по ID
+GET {{hp}}{{lapi}}/10
+
+### Все события знаменитости
+GET {{hp}}{{lapi}}/Celebrities/3
+
+### Удалить событие
+DELETE {{hp}}{{lapi}}/10
+
+### Добавить событие
+# @name createLifeevent
+POST {{hp}}{{lapi}}/
+Content-Type: application/json
+
+{
+  "celebrityId": {{createCelebrity.response.body.$.id}},
+  "date": "1931-04-19T00:00:00",
+  "description": "Дата рождения",
+  "reqPhotoPath": null
+}
+
+### Изменить событие
+# П. 17: в примере был PUT /24; берём фактический ID из createLifeevent.
+PUT {{hp}}{{lapi}}/{{createLifeevent.response.body.$.id}}
+Content-Type: application/json
+
+{
+  "celebrityId": {{createCelebrity.response.body.$.id}},
+  "date": "1931-04-19T00:00:00",
+  "description": "Дата рождения. Москва.",
+  "reqPhotoPath": null
+}

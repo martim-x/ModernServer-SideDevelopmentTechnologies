@@ -1,0 +1,23 @@
+@model Celebrity
+@{
+    ViewData["Title"] ??= "Подтверждение удаления";
+}
+<p class="muted"><a asp-controller="Celebrities" asp-action="Human" asp-route-id="@Model.Id">← К карточке</a></p>
+<h1>Удалить запись?</h1>
+<div class="form-card">
+    <div class="profile">
+        <div>@Html.CelebrityPhotoTag(Model.ReqPhotoPath, Model.FullName)</div>
+        <div>
+            <p>Вы собираетесь удалить запись из справочника:</p>
+            <h2>@Model.FullName</h2>
+            <p class="meta">Код страны: @Model.Nationality</p>
+            <form asp-controller="Celebrities" asp-action="Delete" method="post">
+                <input type="hidden" name="id" value="@Model.Id" />
+                <div class="actions">
+                    <button class="button danger" type="submit">Удалить безвозвратно</button>
+                    <a class="button secondary" asp-controller="Celebrities" asp-action="Human" asp-route-id="@Model.Id">Оставить запись</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

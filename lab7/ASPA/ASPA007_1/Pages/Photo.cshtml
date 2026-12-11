@@ -1,0 +1,13 @@
+@page "{id:int:min(1)}"
+@model PhotoModel
+<!DOCTYPE html>
+<html lang="ru">
+<head><meta charset="utf-8"><title>@Model.Person.FullName</title></head>
+<body>
+<main>
+<a asp-page="Index">← Все фотографии</a>
+<h1>@Model.Person.FullName</h1>
+<img src="@Model.Photos.Url(Model.Person.ReqPhotoPath)" alt="@Model.Person.FullName" style="max-width: min(100%, 700px)">
+</main>
+</body>
+</html>

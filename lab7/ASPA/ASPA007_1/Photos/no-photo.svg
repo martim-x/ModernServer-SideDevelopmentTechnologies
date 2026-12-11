@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" role="img" aria-labelledby="title">
+  <title id="title">Фотография не загружена</title>
+  <rect width="480" height="360" rx="24" fill="#f2eee7"/>
+  <circle cx="240" cy="130" r="58" fill="#d4c8b5"/>
+  <path d="M118 322c12-75 57-112 122-112s110 37 122 112" fill="#d4c8b5"/>
+  <path d="M195 132h90M240 87v90" stroke="#8e7a5b" stroke-width="12" stroke-linecap="round"/>
+</svg>

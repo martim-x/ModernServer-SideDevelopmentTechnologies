@@ -1,0 +1,33 @@
+@page
+@model NewModel
+<!DOCTYPE html>
+<html lang="ru">
+<head><meta charset="utf-8"><title>Добавить знаменитость</title></head>
+<body>
+<main>
+<a asp-page="Index">← Галерея</a>
+<h1>Добавить знаменитость</h1>
+<div asp-validation-summary="All" role="alert"></div>
+@if (Model.Preview is not null)
+{
+    <h2>Подтверди добавление</h2>
+    <p>@Model.Preview.FullName — @Model.Preview.Nationality</p>
+    <img src="data:@Model.Preview.MediaType;base64,@Convert.ToBase64String(Model.Preview.Photo)" alt="Предпросмотр фотографии" width="160">
+    <form method="post" asp-page-handler="Confirm">
+        <input type="hidden" name="token" value="@Model.Token">
+        <button type="submit">Подтвердить</button>
+    </form>
+    <a asp-page="New">Отменить</a>
+}
+else
+{
+    <form method="post" enctype="multipart/form-data">
+        <p><label asp-for="FullName">Имя</label> <input asp-for="FullName" required></p>
+        <p><label asp-for="Nationality">Двухбуквенный код страны</label> <input asp-for="Nationality" maxlength="2" required></p>
+        <p><label asp-for="Photo">Фотография</label> <input asp-for="Photo" accept="image/jpeg,image/png" required></p>
+        <button type="submit">Предпросмотр</button>
+    </form>
+}
+</main>
+</body>
+</html>

@@ -1,0 +1,22 @@
+@hp=http://localhost:5208
+
+### Домашняя галерея
+GET {{hp}}/
+
+### Форма добавления (маршрут /0)
+GET {{hp}}/0
+
+### Информация о знаменитости (включает action-фильтр Wiki/Face)
+GET {{hp}}/7
+
+### Список всех событий
+GET {{hp}}/Celebrities/AllLifeEvents
+
+### События выбранной знаменитости
+GET {{hp}}/Celebrities/LifeEvents/7
+
+### Форма редактирования
+GET {{hp}}/Celebrities/Edit/7
+
+### Форма удаления с подтверждением
+GET {{hp}}/Celebrities/DeleteConfirmation/7
