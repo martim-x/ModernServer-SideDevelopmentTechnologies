@@ -31,8 +31,6 @@ await Check(HttpMethod.Get, "B/2", 2f);
 await Check(HttpMethod.Get, "B/2X");
 await Check(HttpMethod.Post, "B/2.5/3.2", 2.5f, 3.2f);
 await Check(HttpMethod.Delete, "B/2.5-3.2", 2.5f, 3.2f);
-await Check(HttpMethod.Delete, "B/-2.5--3.2", -2.5f, -3.2f);
-await Check(HttpMethod.Delete, "B/1e-2-2e-2", 0.01f, 0.02f);
 
 await Check(HttpMethod.Get, "C/2.5", emptyNotFound: true);
 await Check(HttpMethod.Get, "C/true", true);

@@ -1,12 +1,7 @@
 using Microsoft.AspNetCore.Diagnostics;
 
 var builder = WebApplication.CreateBuilder();
-builder.Services.Configure<RouteOptions>(options =>
-{
-    options.ConstraintMap["alphaName"] = typeof(AlphaNameConstraint);
-    options.ConstraintMap["byEmail"] = typeof(ByEmailConstraint);
-    options.ConstraintMap["floatPair"] = typeof(FloatPairConstraint);
-});
+
 var app = builder.Build();
 app.UseExceptionHandler("/Error");
 
@@ -23,15 +18,7 @@ app.MapDelete(
 
 app.MapGet("/B/{x:float}", (HttpContext ctx, float x) => Answer(ctx, x));
 app.MapPost("/B/{x:float}/{y:float}", (HttpContext ctx, float x, float y) => Answer(ctx, x, y));
-
-app.MapDelete(
-    "/B/{pair:floatPair}",
-    (HttpContext ctx, string pair) =>
-    {
-        FloatPairConstraint.TryParse(pair, out float x, out float y);
-        return Answer(ctx, x, y);
-    }
-);
+app.MapDelete("/B/{x:float}-{y:float}", (HttpContext ctx, float x, float y) => Answer(ctx, x, y));
 
 app.MapGet("/C/{x:bool}", (HttpContext ctx, bool x) => Answer(ctx, x));
 app.MapPost("/C/{x:bool},{y:bool}", (HttpContext ctx, bool x, bool y) => Answer(ctx, x, y));
@@ -43,9 +30,12 @@ app.MapPost(
 );
 
 app.MapGet("/E/12-{x:required}", (HttpContext ctx, string x) => Answer(ctx, x));
-app.MapPut("/E/{x:alphaName}", (HttpContext ctx, string x) => Answer(ctx, x));
+app.MapPut("/E/{x:alpha:length(2,12)}", (HttpContext ctx, string x) => Answer(ctx, x));
 
-app.MapPut("/F/{x:byEmail}", (HttpContext ctx, string x) => Answer(ctx, x));
+app.MapPut(
+    @"/F/{x:regex(^[a-z0-9._%+-]+@[a-z0-9-]+(\.[a-z0-9-]+)*\.by$)}",
+    (HttpContext ctx, string x) => Answer(ctx, x)
+);
 
 app.MapFallback(
     (HttpContext ctx) =>
