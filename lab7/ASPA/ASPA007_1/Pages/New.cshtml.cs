@@ -8,7 +8,8 @@ using Microsoft.Extensions.Caching.Memory;
 public sealed class NewModel(
     IRepository<Celebrity, Lifeevent> repository,
     PhotoSettings photos,
-    IMemoryCache pending) : PageModel
+    IMemoryCache pending
+) : PageModel
 {
     private const int MaxPhotoSize = 5 * 1024 * 1024;
 
@@ -41,13 +42,22 @@ public sealed class NewModel(
             return Page();
         }
 
-        Preview = new PendingPhoto(FullName.Trim(), Nationality.ToUpperInvariant(), bytes, format.Value.Extension, format.Value.MediaType);
+        Preview = new PendingPhoto(
+            FullName.Trim(),
+            Nationality.ToUpperInvariant(),
+            bytes,
+            format.Value.Extension,
+            format.Value.MediaType
+        );
         Token = Guid.NewGuid().ToString("N");
         pending.Set(Token, Preview, TimeSpan.FromMinutes(5));
         return Page();
     }
 
-    public async Task<IActionResult> OnPostConfirmAsync(string token, CancellationToken cancellationToken)
+    public async Task<IActionResult> OnPostConfirmAsync(
+        string token,
+        CancellationToken cancellationToken
+    )
     {
         PendingPhoto? draft;
         lock (pending)
@@ -65,12 +75,14 @@ public sealed class NewModel(
         try
         {
             await System.IO.File.WriteAllBytesAsync(path, draft.Photo, cancellationToken);
-            saved = repository.AddCelebrity(new Celebrity
-            {
-                FullName = draft.FullName,
-                Nationality = draft.Nationality,
-                ReqPhotoPath = filename
-            });
+            saved = repository.AddCelebrity(
+                new Celebrity
+                {
+                    FullName = draft.FullName,
+                    Nationality = draft.Nationality,
+                    ReqPhotoPath = filename,
+                }
+            );
             if (!saved)
                 return StatusCode(500, "Не удалось добавить запись.");
 
@@ -92,5 +104,11 @@ public sealed class NewModel(
         return null;
     }
 
-    public sealed record PendingPhoto(string FullName, string Nationality, byte[] Photo, string Extension, string MediaType);
+    public sealed record PendingPhoto(
+        string FullName,
+        string Nationality,
+        byte[] Photo,
+        string Extension,
+        string MediaType
+    );
 }

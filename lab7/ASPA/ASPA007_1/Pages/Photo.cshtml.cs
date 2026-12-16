@@ -2,7 +2,8 @@ using DAL_Celebrity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 
-public sealed class PhotoModel(IRepository<Celebrity, Lifeevent> repository, PhotoSettings photos) : PageModel
+public sealed class PhotoModel(IRepository<Celebrity, Lifeevent> repository, PhotoSettings photos)
+    : PageModel
 {
     public PhotoSettings Photos { get; } = photos;
     public Celebrity Person { get; private set; } = null!;
