@@ -1,6 +1,5 @@
 $kind: http-request
 name: 20-21 POST /Celebrities после удаления Celebrities.json
-description: "Выполняется вручную: удалите ASPA004_1/Celebrities/Celebrities.json, отправьте POST, затем верните файл. Ожидается 500 и detail с путём к файлу."
 url: "{{base1}}/Celebrities"
 method: POST
 headers:
@@ -13,4 +12,4 @@ body:
         "surname": "Babbage",
         "photoPath": "/Photo/Babbage.jpg"
     }
-order: 9000
+order: 10000

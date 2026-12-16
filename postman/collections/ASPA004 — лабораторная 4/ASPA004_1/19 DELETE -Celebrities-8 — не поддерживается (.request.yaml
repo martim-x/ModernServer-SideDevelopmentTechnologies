@@ -1,21 +1,11 @@
 $kind: http-request
-name: 18 PUT /Celebrities/8 — не поддерживается (fallback)
+name: 19 DELETE /Celebrities/8 — не поддерживается (fallback)
 url: "{{base1}}/Celebrities/8"
-method: PUT
-headers:
-  Content-Type: application/json
-body:
-  type: text
-  content: |-
-    {
-        "firstname": "Ada",
-        "surname": "Lovelace",
-        "photoPath": "/Photo/Lovelace.jpg"
-    }
+method: DELETE
 scripts:
   - type: afterResponse
     code: |-
       pm.test('status 404', () => pm.response.to.have.status(404));
       pm.test('fallback text', () => pm.expect(pm.response.json().error).to.eql('path /Celebrities/8 not supported'));
     language: text/javascript
-order: 7000
+order: 9000

@@ -19,4 +19,4 @@ scripts:
       pm.test('id = 8', () => pm.expect(pm.response.json().id).to.eql(8));
       pm.test('firstname = Ada', () => pm.expect(pm.response.json().firstname).to.eql('Ada'));
     language: text/javascript
-order: 5000
+order: 6000

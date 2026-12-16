@@ -5,102 +5,89 @@ namespace DAL004;
 public class Repository : IRepository
 {
     public static string JSONFileName { get; set; } = "Celebrities.json";
-
-    private static readonly JsonSerializerOptions JsonOptions = new()
-    {
-        PropertyNameCaseInsensitive = true,
-    };
-
     public string BasePath { get; }
+    private string JsonPath => Path.Combine(this.BasePath, JSONFileName);
 
-    private Celebrity[] _celebrities = [];
-
-    private int _changes;
+    private List<Celebrity> celebrities = [];
+    private int changes;
 
     private Repository(string basePath)
     {
-        BasePath = Path.GetFullPath(basePath);
-        LoadIfExists();
+        this.BasePath = Path.GetFullPath(basePath);
+        if (File.Exists(this.JsonPath))
+            this.Load();
     }
 
-    public static IRepository Create(string basePath) => new Repository(basePath);
+    public static Repository Create(string basePath) => new Repository(basePath);
 
-    private string JsonPath => Path.Combine(BasePath, JSONFileName);
-
-    private void LoadIfExists()
+    private void Load()
     {
-        if (!File.Exists(JsonPath))
-        {
-            _celebrities = [];
-            return;
-        }
-
-        _celebrities =
-            JsonSerializer.Deserialize<Celebrity[]>(File.ReadAllText(JsonPath), JsonOptions) ?? [];
+        string json = File.ReadAllText(this.JsonPath);
+        this.celebrities = JsonSerializer.Deserialize<List<Celebrity>>(json) ?? [];
+        this.changes = 0;
     }
 
-    private int NextId() =>
-        _celebrities.Length == 0 ? 1 : _celebrities.Max(celebrity => celebrity.Id) + 1;
+    public void Reset()
+    {
+        string seed = Path.Combine(this.BasePath, "Celebrities.seed.json");
+        File.Copy(seed, this.JsonPath, overwrite: true); // overwrite: true — именованный аргумент
+        this.Load();
+    }
 
-    public Celebrity[] getAllCelebrities() => _celebrities;
+    private int NextId() => this.celebrities.Count == 0 ? 1 : this.celebrities.Max(c => c.Id) + 1;
 
-    public Celebrity? getCelebrityById(int id) =>
-        _celebrities.FirstOrDefault(celebrity => celebrity.Id == id);
+    public Celebrity[] getAllCelebrities() => [.. this.celebrities];
 
-    public Celebrity[] getCelebritiesBySurname(string Surname) =>
-        _celebrities
-            .Where(celebrity =>
-                celebrity.Surname.Equals(Surname, StringComparison.OrdinalIgnoreCase)
-            )
-            .ToArray();
+    public Celebrity? getCelebrityById(int id) => this.celebrities.Find(c => c.Id == id);
 
-    public string? getPhotoPathById(int id) =>
-        _celebrities.FirstOrDefault(celebrity => celebrity.Id == id)?.PhotoPath;
+    public Celebrity[] getCelebritiesBySurname(string surname) =>
+        [
+            .. this.celebrities.Where(c =>
+                string.Equals(c.Surname, surname, StringComparison.OrdinalIgnoreCase)
+            ),
+        ];
+
+    public string? getPhotoPathById(int id) => this.getCelebrityById(id)?.PhotoPath;
 
     public int? addCelebrity(Celebrity celebrity)
     {
-        int id = NextId();
-        _celebrities = _celebrities.Append(celebrity with { Id = id }).ToArray();
-        _changes++;
+        int id = this.NextId();
+        this.celebrities.Add(celebrity with { Id = id });
+        this.changes++;
         return id;
     }
 
     public bool delCelebrityById(int id)
     {
-        int index = Array.FindIndex(_celebrities, celebrity => celebrity.Id == id);
-        if (index < 0)
-        {
+        Celebrity? celebrity = this.getCelebrityById(id);
+        if (celebrity == null)
             return false;
-        }
 
-        _celebrities = _celebrities.Where((_, position) => position != index).ToArray();
-        _changes++;
+        this.celebrities.Remove(celebrity);
+        this.changes++;
         return true;
     }
 
     public int? updCelebrityById(int id, Celebrity celebrity)
     {
-        int index = Array.FindIndex(_celebrities, item => item.Id == id);
-        if (index < 0)
-        {
+        Celebrity? old = this.getCelebrityById(id);
+        if (old == null)
             return null;
-        }
 
-        _celebrities = _celebrities.Where((_, position) => position != index).ToArray();
-        int newId = NextId();
-        _celebrities = _celebrities.Append(celebrity with { Id = newId }).ToArray();
-        _changes++;
-        return newId;
+        // По заданию Id вычисляется после удаления старой записи.
+        this.celebrities.Remove(old);
+        return this.addCelebrity(celebrity);
     }
 
     public int SaveChanges()
     {
-        _ = File.ReadAllText(JsonPath);
-        File.WriteAllText(JsonPath, JsonSerializer.Serialize(_celebrities, JsonOptions));
+        if (!File.Exists(this.JsonPath))
+            throw new FileNotFoundException($"Файл {this.JsonPath} не найден.", this.JsonPath);
 
-        int changes = _changes;
-        _changes = 0;
-        return changes;
+        File.WriteAllText(this.JsonPath, JsonSerializer.Serialize(this.celebrities));
+        int saved = this.changes;
+        this.changes = 0;
+        return saved;
     }
 
     public void Dispose() { }

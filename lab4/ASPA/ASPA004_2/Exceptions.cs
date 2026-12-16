@@ -1,0 +1,8 @@
+public class FoundByIdException(string message) : Exception($"Found by Id: {message}");
+
+public class DeleteByIdException(string message) : Exception($"Delete by Id:DELETE {message}");
+
+public class SaveException(string message) : Exception($"SaveChanges error: {message}");
+
+public class AddCelebrityException(string message)
+    : Exception($"AddCelebrityException error: {message}");

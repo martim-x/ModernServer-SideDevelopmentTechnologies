@@ -8,4 +8,4 @@ scripts:
       pm.test('status 404', () => pm.response.to.have.status(404));
       pm.test('fallback text', () => pm.expect(pm.response.json().error).to.eql('path /Celebrities/5aa4 not supported'));
     language: text/javascript
-order: 4000
+order: 5000

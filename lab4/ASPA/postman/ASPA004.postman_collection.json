@@ -23,6 +23,34 @@
       "name": "ASPA004_1",
       "item": [
         {
+          "name": "00 POST /test/reset — исходные данные",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{base1}}/test/reset",
+              "host": [
+                "{{base1}}"
+              ],
+              "path": [
+                "test",
+                "reset"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('reset: status 200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
           "name": "12.1 GET /Celebrities — список",
           "request": {
             "method": "GET",
@@ -306,6 +334,34 @@
       "name": "ASPA004_2 — DELETE",
       "item": [
         {
+          "name": "00 POST /test/reset — исходные данные",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{base2}}/test/reset",
+              "host": [
+                "{{base2}}"
+              ],
+              "path": [
+                "test",
+                "reset"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('reset: status 200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
           "name": "25 POST /Celebrities — ForDelete",
           "request": {
             "method": "POST",
@@ -463,6 +519,34 @@
     {
       "name": "ASPA004_3 — PUT",
       "item": [
+        {
+          "name": "00 POST /test/reset — исходные данные",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{base3}}/test/reset",
+              "host": [
+                "{{base3}}"
+              ],
+              "path": [
+                "test",
+                "reset"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('reset: status 200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
         {
           "name": "31 POST /Celebrities — ForUpdate",
           "request": {

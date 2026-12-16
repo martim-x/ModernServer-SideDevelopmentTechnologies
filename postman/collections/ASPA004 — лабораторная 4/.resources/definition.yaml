@@ -1,0 +1,6 @@
+$kind: collection
+description: Запросы к ASPA004_1 (порт 5050), ASPA004_2 (5051), ASPA004_3 (5052). Нумерация совпадает с пунктами условия.
+variables:
+  base1: http://localhost:5050
+  base2: http://localhost:5051
+  base3: http://localhost:5052

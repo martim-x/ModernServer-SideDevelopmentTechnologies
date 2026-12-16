@@ -1,7 +1,17 @@
 $kind: http-request
-name: 19 DELETE /Celebrities/8 — не поддерживается (fallback)
+name: 18 PUT /Celebrities/8 — не поддерживается (fallback)
 url: "{{base1}}/Celebrities/8"
-method: DELETE
+method: PUT
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+        "firstname": "Ada",
+        "surname": "Lovelace",
+        "photoPath": "/Photo/Lovelace.jpg"
+    }
 scripts:
   - type: afterResponse
     code: |-
