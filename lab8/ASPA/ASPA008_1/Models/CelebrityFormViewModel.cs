@@ -12,12 +12,14 @@ public sealed class CelebrityFormViewModel
     public string FullName { get; set; } = string.Empty;
 
     [Required(ErrorMessage = "Выберите код страны.")]
-    [RegularExpression("^[A-Za-z]{2}$", ErrorMessage = "Код страны должен содержать две латинские буквы.")]
+    [RegularExpression(
+        "^[A-Za-z]{2}$",
+        ErrorMessage = "Код страны должен содержать две латинские буквы."
+    )]
     [Display(Name = "Гражданство (ISO alpha-2)")]
     public string Nationality { get; set; } = string.Empty;
 
     [StringLength(260)]
     [Display(Name = "Имя файла фотографии")]
     public string? ReqPhotoPath { get; set; }
-
 }
