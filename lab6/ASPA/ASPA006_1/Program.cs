@@ -12,7 +12,8 @@ builder.Services.AddScoped<IRepository>(services =>
     var settings = services.GetRequiredService<IOptions<CelebritiesConfig>>().Value;
     if (string.IsNullOrWhiteSpace(settings.ConnectionString))
         throw new InvalidOperationException(
-            "Set Celebrities:ConnectionString in Celebrities.config.json or Celebrities__ConnectionString environment variable.");
+            "Set Celebrities:ConnectionString in Celebrities.config.json or Celebrities__ConnectionString environment variable."
+        );
     return (IRepository)Repository.Create(settings.ConnectionString);
 });
 
@@ -22,11 +23,13 @@ app.UseDefaultFiles();
 app.UseStaticFiles();
 var photoSettings = app.Services.GetRequiredService<IOptions<CelebritiesConfig>>().Value;
 var photoRoot = Path.GetFullPath(photoSettings.PhotosFolder, app.Environment.ContentRootPath);
-app.UseStaticFiles(new StaticFileOptions
-{
-    FileProvider = new PhysicalFileProvider(photoRoot),
-    RequestPath = photoSettings.PhotosRequestPath,
-});
+app.UseStaticFiles(
+    new StaticFileOptions
+    {
+        FileProvider = new PhysicalFileProvider(photoRoot),
+        RequestPath = photoSettings.PhotosRequestPath,
+    }
+);
 app.MapCelebrityApi();
 app.Run();
 

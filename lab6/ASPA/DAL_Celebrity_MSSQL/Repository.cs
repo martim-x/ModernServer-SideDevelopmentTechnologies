@@ -12,11 +12,11 @@ public sealed class Repository : IRepository
 
     public static IRepository Create(string connectionString) => new Repository(connectionString);
 
-    public List<Celebrity> GetAllCelebrities() => _context.Celebrities
-        .AsNoTracking().OrderBy(item => item.Id).ToList();
+    public List<Celebrity> GetAllCelebrities() =>
+        _context.Celebrities.AsNoTracking().OrderBy(item => item.Id).ToList();
 
-    public Celebrity? GetCelebrityById(int id) => _context.Celebrities
-        .AsNoTracking().FirstOrDefault(item => item.Id == id);
+    public Celebrity? GetCelebrityById(int id) =>
+        _context.Celebrities.AsNoTracking().FirstOrDefault(item => item.Id == id);
 
     public bool AddCelebrity(Celebrity celebrity)
     {
@@ -28,7 +28,8 @@ public sealed class Repository : IRepository
             ReqPhotoPath = celebrity.ReqPhotoPath,
         };
         _context.Celebrities.Add(entity);
-        if (_context.SaveChanges() != 1) return false;
+        if (_context.SaveChanges() != 1)
+            return false;
         celebrity.Id = entity.Id;
         return true;
     }
@@ -36,7 +37,8 @@ public sealed class Repository : IRepository
     public bool DelCelebrity(int id)
     {
         var entity = _context.Celebrities.FirstOrDefault(item => item.Id == id);
-        if (entity is null) return false;
+        if (entity is null)
+            return false;
         _context.Celebrities.Remove(entity);
         return _context.SaveChanges() > 0;
     }
@@ -45,7 +47,8 @@ public sealed class Repository : IRepository
     {
         ArgumentNullException.ThrowIfNull(celebrity);
         var entity = _context.Celebrities.FirstOrDefault(item => item.Id == id);
-        if (entity is null) return false;
+        if (entity is null)
+            return false;
         entity.FullName = celebrity.FullName;
         entity.Nationality = celebrity.Nationality;
         entity.ReqPhotoPath = celebrity.ReqPhotoPath;
@@ -55,24 +58,27 @@ public sealed class Repository : IRepository
 
     public int GetCelebrityIdByName(string name)
     {
-        if (string.IsNullOrWhiteSpace(name)) return 0;
-        return _context.Celebrities.AsNoTracking()
+        if (string.IsNullOrWhiteSpace(name))
+            return 0;
+        return _context
+            .Celebrities.AsNoTracking()
             .Where(item => item.FullName.Contains(name))
             .OrderBy(item => item.Id)
             .Select(item => item.Id)
             .FirstOrDefault();
     }
 
-    public List<Lifeevent> GetAllLifeevents() => _context.Lifeevents
-        .AsNoTracking().OrderBy(item => item.Id).ToList();
+    public List<Lifeevent> GetAllLifeevents() =>
+        _context.Lifeevents.AsNoTracking().OrderBy(item => item.Id).ToList();
 
-    public Lifeevent? GetLifeevetById(int id) => _context.Lifeevents
-        .AsNoTracking().FirstOrDefault(item => item.Id == id);
+    public Lifeevent? GetLifeevetById(int id) =>
+        _context.Lifeevents.AsNoTracking().FirstOrDefault(item => item.Id == id);
 
     public bool DelLifeevent(int id)
     {
         var entity = _context.Lifeevents.FirstOrDefault(item => item.Id == id);
-        if (entity is null) return false;
+        if (entity is null)
+            return false;
         _context.Lifeevents.Remove(entity);
         return _context.SaveChanges() > 0;
     }
@@ -88,7 +94,8 @@ public sealed class Repository : IRepository
             ReqPhotoPath = lifeevent.ReqPhotoPath,
         };
         _context.Lifeevents.Add(entity);
-        if (_context.SaveChanges() != 1) return false;
+        if (_context.SaveChanges() != 1)
+            return false;
         lifeevent.Id = entity.Id;
         return true;
     }
@@ -97,7 +104,8 @@ public sealed class Repository : IRepository
     {
         ArgumentNullException.ThrowIfNull(lifeevent);
         var entity = _context.Lifeevents.FirstOrDefault(item => item.Id == id);
-        if (entity is null) return false;
+        if (entity is null)
+            return false;
         entity.CelebrityId = lifeevent.CelebrityId;
         entity.Date = lifeevent.Date;
         entity.Description = lifeevent.Description;
@@ -106,20 +114,26 @@ public sealed class Repository : IRepository
         return true;
     }
 
-    public List<Lifeevent> GetLifeeventsByCelebrityId(int celebrityId) => _context.Lifeevents
-        .AsNoTracking().Where(item => item.CelebrityId == celebrityId)
-        .OrderBy(item => item.Id).ToList();
+    public List<Lifeevent> GetLifeeventsByCelebrityId(int celebrityId) =>
+        _context
+            .Lifeevents.AsNoTracking()
+            .Where(item => item.CelebrityId == celebrityId)
+            .OrderBy(item => item.Id)
+            .ToList();
 
     public Celebrity? GetCelebrityByLifeeventId(int lifeeventId) =>
-        (from celebrity in _context.Celebrities.AsNoTracking()
-         join lifeevent in _context.Lifeevents.AsNoTracking()
-             on celebrity.Id equals lifeevent.CelebrityId
-         where lifeevent.Id == lifeeventId
-         select celebrity).FirstOrDefault();
+        (
+            from celebrity in _context.Celebrities.AsNoTracking()
+            join lifeevent in _context.Lifeevents.AsNoTracking()
+                on celebrity.Id equals lifeevent.CelebrityId
+            where lifeevent.Id == lifeeventId
+            select celebrity
+        ).FirstOrDefault();
 
     public void Dispose()
     {
-        if (_disposed) return;
+        if (_disposed)
+            return;
         _context.Dispose();
         _disposed = true;
     }
