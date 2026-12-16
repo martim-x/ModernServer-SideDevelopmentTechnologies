@@ -1,0 +1,24 @@
+$kind: http-request
+description: "Стр. 4–5: добавление разрешено с предупреждением."
+url: "{{base2}}/Celebrities/"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "firstname": "NoJPG",
+      "surname": "NoJPG",
+      "photoPath": "/Photo/NoJPG.jpg"
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('09 NoJPG, фото нет', () => {
+          pm.response.to.have.status(200);
+          pm.expect(pm.response.json()).to.eql({"firstname": "NoJPG", "surname": "NoJPG", "photoPath": "/Photo/NoJPG.jpg", "id": 10});
+      });
+      pm.test("10 Предупреждение", () => pm.expect(pm.response.headers.get('X-Celebrity')).to.eql('NotFound=NoJPG.jpg'));
+    language: text/javascript
+order: 9000

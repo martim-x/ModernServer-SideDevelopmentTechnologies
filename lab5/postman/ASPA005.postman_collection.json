@@ -1,0 +1,639 @@
+{
+  "info": {
+    "name": "ASPA005 — лабораторная 5",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Фильтры ЛР5, пп. 7 и 13. Запускайте папку с начала. Сброс перезаписывает рабочий JSON из seed."
+  },
+  "variable": [
+    {
+      "key": "base1",
+      "value": "http://localhost:5082"
+    },
+    {
+      "key": "base2",
+      "value": "http://localhost:5047"
+    }
+  ],
+  "item": [
+    {
+      "name": "ASPA005_1",
+      "description": "После сброса — 10 проверок на 8 запросах. Для Chomsky и NoJPG проверяются тело и заголовки одного ответа.",
+      "item": [
+        {
+          "name": "00 POST /test/reset — восстановить seed",
+          "request": {
+            "method": "POST",
+            "url": "{{base1}}/test/reset",
+            "header": [],
+            "description": "Только Development. Перезаписывает рабочий JSON этого приложения."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "01 POST — нет поля surname",
+          "request": {
+            "method": "POST",
+            "url": "{{base1}}/Celebrities",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "description": "Стр. 2",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"firstname\": \"ForValidate\",\n  \"photoPath\": \"/Photo/ForUpdate.jpg\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('01 нет поля surname', () => {",
+                  "    pm.response.to.have.status(409);",
+                  "    pm.expect(pm.response.json()).to.eql(\"Value:POST /Celebrities error, Surname is wrong\");",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "02 POST — пустая фамилия",
+          "request": {
+            "method": "POST",
+            "url": "{{base1}}/Celebrities",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "description": "Стр. 2",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"firstname\": \"ForValidate\",\n  \"photoPath\": \"/Photo/ForUpdate.jpg\",\n  \"surname\": \"\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('02 пустая фамилия', () => {",
+                  "    pm.response.to.have.status(409);",
+                  "    pm.expect(pm.response.json()).to.eql(\"Value:POST /Celebrities error, Surname is wrong\");",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "03 POST — одна буква x",
+          "request": {
+            "method": "POST",
+            "url": "{{base1}}/Celebrities",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "description": "Стр. 2",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"firstname\": \"ForValidate\",\n  \"photoPath\": \"/Photo/ForUpdate.jpg\",\n  \"surname\": \"x\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('03 одна буква x', () => {",
+                  "    pm.response.to.have.status(409);",
+                  "    pm.expect(pm.response.json()).to.eql(\"Value:POST /Celebrities error, Surname is wrong\");",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "04 POST — две буквы xx",
+          "request": {
+            "method": "POST",
+            "url": "{{base1}}/Celebrities",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "description": "Стр. 3. После сброса первый свободный Id — 8.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"firstname\": \"ForValidate\",\n  \"photoPath\": \"/Photo/ForUpdate.jpg\",\n  \"surname\": \"xx\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('04 две буквы xx', () => {",
+                  "    pm.response.to.have.status(200);",
+                  "    pm.expect(pm.response.json()).to.eql({\"firstname\": \"ForValidate\", \"photoPath\": \"/Photo/ForUpdate.jpg\", \"surname\": \"xx\", \"id\": 8});",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "05 POST — дубликат Chomsky",
+          "request": {
+            "method": "POST",
+            "url": "{{base1}}/Celebrities/",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "description": "Стр. 3",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"firstname\": \"Noam\",\n  \"surname\": \"Chomsky\",\n  \"photoPath\": \"/Photo/Chomsky.jpg\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('05 дубликат Chomsky', () => {",
+                  "    pm.response.to.have.status(409);",
+                  "    pm.expect(pm.response.json()).to.eql(\"Value:POST /Celebrities error, Surname is doubled\");",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "06 DELETE /Celebrities/1 — удалить Chomsky",
+          "request": {
+            "method": "DELETE",
+            "url": "{{base1}}/Celebrities/1",
+            "header": [],
+            "description": "Стр. 3"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('06 удалить Chomsky', () => {",
+                  "    pm.response.to.have.status(200);",
+                  "    pm.expect(pm.response.json()).to.eql(\"Celebrity with Id = 1 deleted\");",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "07–08 POST — вернуть Chomsky, фото есть",
+          "request": {
+            "method": "POST",
+            "url": "{{base1}}/Celebrities/",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "description": "Стр. 4: тело и заголовки одного ответа.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"firstname\": \"Noam\",\n  \"surname\": \"Chomsky\",\n  \"photoPath\": \"/Photo/Chomsky.jpg\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('07 вернуть Chomsky, фото есть', () => {",
+                  "    pm.response.to.have.status(200);",
+                  "    pm.expect(pm.response.json()).to.eql({\"firstname\": \"Noam\", \"surname\": \"Chomsky\", \"photoPath\": \"/Photo/Chomsky.jpg\", \"id\": 9});",
+                  "});",
+                  "pm.test(\"08 Нет X-Celebrity\", () => pm.expect(pm.response.headers.has('X-Celebrity')).to.eql(false));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "09–10 POST — NoJPG, фото нет",
+          "request": {
+            "method": "POST",
+            "url": "{{base1}}/Celebrities/",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "description": "Стр. 4–5: добавление разрешено с предупреждением.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"firstname\": \"NoJPG\",\n  \"surname\": \"NoJPG\",\n  \"photoPath\": \"/Photo/NoJPG.jpg\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('09 NoJPG, фото нет', () => {",
+                  "    pm.response.to.have.status(200);",
+                  "    pm.expect(pm.response.json()).to.eql({\"firstname\": \"NoJPG\", \"surname\": \"NoJPG\", \"photoPath\": \"/Photo/NoJPG.jpg\", \"id\": 10});",
+                  "});",
+                  "pm.test(\"10 Предупреждение\", () => pm.expect(pm.response.headers.get('X-Celebrity')).to.eql('NotFound=NoJPG.jpg'));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "ASPA005_2",
+      "description": "После сброса — 10 проверок на 8 запросах. Для Chomsky и NoJPG проверяются тело и заголовки одного ответа.",
+      "item": [
+        {
+          "name": "00 POST /test/reset — восстановить seed",
+          "request": {
+            "method": "POST",
+            "url": "{{base2}}/test/reset",
+            "header": [],
+            "description": "Только Development. Перезаписывает рабочий JSON этого приложения."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "01 POST — нет поля surname",
+          "request": {
+            "method": "POST",
+            "url": "{{base2}}/Celebrities",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "description": "Стр. 2",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"firstname\": \"ForValidate\",\n  \"photoPath\": \"/Photo/ForUpdate.jpg\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('01 нет поля surname', () => {",
+                  "    pm.response.to.have.status(409);",
+                  "    pm.expect(pm.response.json()).to.eql(\"Value:POST /Celebrities error, Surname is wrong\");",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "02 POST — пустая фамилия",
+          "request": {
+            "method": "POST",
+            "url": "{{base2}}/Celebrities",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "description": "Стр. 2",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"firstname\": \"ForValidate\",\n  \"photoPath\": \"/Photo/ForUpdate.jpg\",\n  \"surname\": \"\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('02 пустая фамилия', () => {",
+                  "    pm.response.to.have.status(409);",
+                  "    pm.expect(pm.response.json()).to.eql(\"Value:POST /Celebrities error, Surname is wrong\");",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "03 POST — одна буква x",
+          "request": {
+            "method": "POST",
+            "url": "{{base2}}/Celebrities",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "description": "Стр. 2",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"firstname\": \"ForValidate\",\n  \"photoPath\": \"/Photo/ForUpdate.jpg\",\n  \"surname\": \"x\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('03 одна буква x', () => {",
+                  "    pm.response.to.have.status(409);",
+                  "    pm.expect(pm.response.json()).to.eql(\"Value:POST /Celebrities error, Surname is wrong\");",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "04 POST — две буквы xx",
+          "request": {
+            "method": "POST",
+            "url": "{{base2}}/Celebrities",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "description": "Стр. 3. После сброса первый свободный Id — 8.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"firstname\": \"ForValidate\",\n  \"photoPath\": \"/Photo/ForUpdate.jpg\",\n  \"surname\": \"xx\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('04 две буквы xx', () => {",
+                  "    pm.response.to.have.status(200);",
+                  "    pm.expect(pm.response.json()).to.eql({\"firstname\": \"ForValidate\", \"photoPath\": \"/Photo/ForUpdate.jpg\", \"surname\": \"xx\", \"id\": 8});",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "05 POST — дубликат Chomsky",
+          "request": {
+            "method": "POST",
+            "url": "{{base2}}/Celebrities/",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "description": "Стр. 3",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"firstname\": \"Noam\",\n  \"surname\": \"Chomsky\",\n  \"photoPath\": \"/Photo/Chomsky.jpg\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('05 дубликат Chomsky', () => {",
+                  "    pm.response.to.have.status(409);",
+                  "    pm.expect(pm.response.json()).to.eql(\"Value:POST /Celebrities error, Surname is doubled\");",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "06 DELETE /Celebrities/1 — удалить Chomsky",
+          "request": {
+            "method": "DELETE",
+            "url": "{{base2}}/Celebrities/1",
+            "header": [],
+            "description": "Стр. 3"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('06 удалить Chomsky', () => {",
+                  "    pm.response.to.have.status(200);",
+                  "    pm.expect(pm.response.json()).to.eql(\"Celebrity with Id = 1 deleted\");",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "07–08 POST — вернуть Chomsky, фото есть",
+          "request": {
+            "method": "POST",
+            "url": "{{base2}}/Celebrities/",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "description": "Стр. 4: тело и заголовки одного ответа.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"firstname\": \"Noam\",\n  \"surname\": \"Chomsky\",\n  \"photoPath\": \"/Photo/Chomsky.jpg\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('07 вернуть Chomsky, фото есть', () => {",
+                  "    pm.response.to.have.status(200);",
+                  "    pm.expect(pm.response.json()).to.eql({\"firstname\": \"Noam\", \"surname\": \"Chomsky\", \"photoPath\": \"/Photo/Chomsky.jpg\", \"id\": 9});",
+                  "});",
+                  "pm.test(\"08 Нет X-Celebrity\", () => pm.expect(pm.response.headers.has('X-Celebrity')).to.eql(false));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "09–10 POST — NoJPG, фото нет",
+          "request": {
+            "method": "POST",
+            "url": "{{base2}}/Celebrities/",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "description": "Стр. 4–5: добавление разрешено с предупреждением.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"firstname\": \"NoJPG\",\n  \"surname\": \"NoJPG\",\n  \"photoPath\": \"/Photo/NoJPG.jpg\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('09 NoJPG, фото нет', () => {",
+                  "    pm.response.to.have.status(200);",
+                  "    pm.expect(pm.response.json()).to.eql({\"firstname\": \"NoJPG\", \"surname\": \"NoJPG\", \"photoPath\": \"/Photo/NoJPG.jpg\", \"id\": 10});",
+                  "});",
+                  "pm.test(\"10 Предупреждение\", () => pm.expect(pm.response.headers.get('X-Celebrity')).to.eql('NotFound=NoJPG.jpg'));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

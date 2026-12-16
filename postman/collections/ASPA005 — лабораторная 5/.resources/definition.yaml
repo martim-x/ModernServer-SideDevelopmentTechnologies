@@ -1,0 +1,5 @@
+$kind: collection
+description: Фильтры ЛР5, пп. 7 и 13. Запускайте папку с начала. Сброс перезаписывает рабочий JSON из seed.
+variables:
+  base1: http://localhost:5082
+  base2: http://localhost:5047

@@ -1,0 +1,23 @@
+$kind: http-request
+description: Стр. 3
+url: "{{base1}}/Celebrities/"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "firstname": "Noam",
+      "surname": "Chomsky",
+      "photoPath": "/Photo/Chomsky.jpg"
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('05 дубликат Chomsky', () => {
+          pm.response.to.have.status(409);
+          pm.expect(pm.response.json()).to.eql("Value:POST /Celebrities error, Surname is doubled");
+      });
+    language: text/javascript
+order: 6000

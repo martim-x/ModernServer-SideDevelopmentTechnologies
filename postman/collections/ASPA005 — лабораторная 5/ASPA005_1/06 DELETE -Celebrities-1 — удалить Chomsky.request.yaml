@@ -1,0 +1,14 @@
+$kind: http-request
+name: 06 DELETE /Celebrities/1 — удалить Chomsky
+description: Стр. 3
+url: "{{base1}}/Celebrities/1"
+method: DELETE
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('06 удалить Chomsky', () => {
+          pm.response.to.have.status(200);
+          pm.expect(pm.response.json()).to.eql("Celebrity with Id = 1 deleted");
+      });
+    language: text/javascript
+order: 7000

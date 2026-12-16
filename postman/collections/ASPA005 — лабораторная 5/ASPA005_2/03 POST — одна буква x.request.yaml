@@ -1,0 +1,23 @@
+$kind: http-request
+description: Стр. 2
+url: "{{base2}}/Celebrities"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "firstname": "ForValidate",
+      "photoPath": "/Photo/ForUpdate.jpg",
+      "surname": "x"
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('03 одна буква x', () => {
+          pm.response.to.have.status(409);
+          pm.expect(pm.response.json()).to.eql("Value:POST /Celebrities error, Surname is wrong");
+      });
+    language: text/javascript
+order: 4000

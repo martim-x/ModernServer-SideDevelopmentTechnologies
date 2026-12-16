@@ -1,0 +1,24 @@
+$kind: http-request
+description: "Стр. 4: тело и заголовки одного ответа."
+url: "{{base2}}/Celebrities/"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "firstname": "Noam",
+      "surname": "Chomsky",
+      "photoPath": "/Photo/Chomsky.jpg"
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('07 вернуть Chomsky, фото есть', () => {
+          pm.response.to.have.status(200);
+          pm.expect(pm.response.json()).to.eql({"firstname": "Noam", "surname": "Chomsky", "photoPath": "/Photo/Chomsky.jpg", "id": 9});
+      });
+      pm.test("08 Нет X-Celebrity", () => pm.expect(pm.response.headers.has('X-Celebrity')).to.eql(false));
+    language: text/javascript
+order: 8000

@@ -1,0 +1,23 @@
+$kind: http-request
+description: Стр. 3. После сброса первый свободный Id — 8.
+url: "{{base1}}/Celebrities"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "firstname": "ForValidate",
+      "photoPath": "/Photo/ForUpdate.jpg",
+      "surname": "xx"
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('04 две буквы xx', () => {
+          pm.response.to.have.status(200);
+          pm.expect(pm.response.json()).to.eql({"firstname": "ForValidate", "photoPath": "/Photo/ForUpdate.jpg", "surname": "xx", "id": 8});
+      });
+    language: text/javascript
+order: 5000
