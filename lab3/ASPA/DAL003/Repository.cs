@@ -29,7 +29,8 @@ public class Repository : IRepository
 
         var json = File.ReadAllText(path);
         var options = new JsonSerializerOptions { PropertyNameCaseInsensitive = true };
-        _celebrities = JsonSerializer.Deserialize<Celebrity[]>(json, options) ?? Array.Empty<Celebrity>();
+        _celebrities =
+            JsonSerializer.Deserialize<Celebrity[]>(json, options) ?? Array.Empty<Celebrity>();
     }
 
     public Celebrity[] getAllCelebrities() => _celebrities;
@@ -39,15 +40,15 @@ public class Repository : IRepository
 
     public Celebrity[] getCelebritiesBySurname(string Surname) =>
         _celebrities
-            .Where(celebrity => celebrity.Surname.Equals(Surname, StringComparison.OrdinalIgnoreCase))
+            .Where(celebrity =>
+                celebrity.Surname.Equals(Surname, StringComparison.OrdinalIgnoreCase)
+            )
             .ToArray();
 
     public string? getPhotoPathById(int id) =>
         _celebrities.FirstOrDefault(celebrity => celebrity.Id == id)?.PhotoPath;
 
-    public void Dispose()
-    {
-    }
+    public void Dispose() { }
 }
 
 // public Repository(string basePath, string jsonfilename) { BasePath = basePath; var FullPath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "..", "..", "..", basePath, jsonfilename); if (File.Exists(FullPath)) { var json = File.ReadAllText(FullPath); _celebrities = JsonSerializer.Deserialize<Celebrity[]>(json); } else { _celebrities = Array.Empty<Celebrity>(); } }
