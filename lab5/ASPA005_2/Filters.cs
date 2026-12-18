@@ -1,8 +1,7 @@
-using DAL004;
+using CelebrityExceptions;
+using DAL005;
 
-namespace Validation;
-
-public class InvalidCelebrityException(string message) : Exception($"Value:{message}");
+namespace CelebrityFilters;
 
 public class SurnameFilter : IEndpointFilter
 {
@@ -21,7 +20,7 @@ public class SurnameFilter : IEndpointFilter
             );
         if (celebrity.Surname == null || celebrity.Surname.Length < 2)
             throw new InvalidCelebrityException("POST /Celebrities error, Surname is wrong");
-        if (Repository.getCelebritiesBySurname(celebrity.Surname).Length > 0)
+        if (Repository.hasSurname(celebrity.Surname))
             throw new InvalidCelebrityException("POST /Celebrities error, Surname is doubled");
         return next(context);
     }

@@ -1,3 +1,5 @@
+namespace CelebrityExceptions;
+
 public class FoundByIdException(string message) : Exception($"Found by Id: {message}");
 
 public class DeleteByIdException(string message) : Exception($"Delete by Id:DELETE {message}");

@@ -1,7 +1,7 @@
 <Solution>
-  <Project Path="../lab4/ASPA/DAL004/DAL004.csproj" />
   <Project Path="ASPA005_1/ASPA005_1.csproj" />
   <Project Path="ASPA005_2/ASPA005_2.csproj" />
   <Project Path="ASPA005_3/ASPA005_3.csproj" />
+  <Project Path="DAL005/DAL005.csproj" />
   <Project Path="Test_ASPA005_3/Test_ASPA005_3.csproj" />
 </Solution>

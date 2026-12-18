@@ -1,7 +1,18 @@
-using DAL004;
+using CelebrityExceptions;
+using DAL005;
 using Microsoft.AspNetCore.Diagnostics;
 
-var app = WebApplication.CreateBuilder().Build();
+var builder = WebApplication.CreateBuilder();
+var app = builder.Build();
+
+IResult Problem(string title, string detail) =>
+    Results.Problem(
+        title: title,
+        detail: detail,
+        instance: app.Environment.EnvironmentName,
+        statusCode: 500
+    );
+
 using var repository = Repository.Create(Path.Combine(AppContext.BaseDirectory, "Celebrities"));
 
 app.UseExceptionHandler("/Celebrities/Error");
@@ -9,7 +20,67 @@ app.UseExceptionHandler("/Celebrities/Error");
 if (app.Environment.IsDevelopment())
     app.MapPost("/test/reset", () => repository.Reset());
 
+// ---
+
 app.MapGet("/Celebrities", () => repository.getAllCelebrities());
+
+// МОЕЕ
+
+var test = app.MapGet(
+    "/test0",
+    () =>
+    {
+        Console.WriteLine("test controller");
+    }
+);
+
+test.AddEndpointFilter(
+    (context, next) =>
+    {
+        Console.WriteLine("filter1 entered");
+        var res = next(context);
+        Console.WriteLine("filter1 finished");
+        return res;
+    }
+);
+
+test.AddEndpointFilter(
+    (context, next) =>
+    {
+        Console.WriteLine("filter2 entered");
+        var res = next(context);
+        Console.WriteLine("filter2 finished");
+        return res;
+    }
+);
+
+var test2 = app.MapGet(
+    "/test1",
+    () =>
+    {
+        Console.WriteLine("test controller");
+    }
+);
+
+test2.AddEndpointFilter(
+    (context, next) =>
+    {
+        Console.WriteLine("filter1 entered");
+        Console.WriteLine("filter1 finished");
+        return next(context);
+    }
+);
+
+test2.AddEndpointFilter(
+    (context, next) =>
+    {
+        Console.WriteLine("filter2 entered");
+        Console.WriteLine("filter2 finished");
+        return next(context);
+    }
+);
+
+// ---
 
 app.MapGet(
     "/Celebrities/{id:int}",
@@ -18,7 +89,7 @@ app.MapGet(
         ?? throw new FoundByIdException($"/Celebrities, Celebrity Id = {id}")
 );
 
-var add = app.MapPost(
+var endpoint = app.MapPost(
     "/Celebrities",
     (Celebrity? celebrity) =>
     {
@@ -31,7 +102,9 @@ var add = app.MapPost(
     }
 );
 
-add.AddEndpointFilter(
+// ---
+
+endpoint.AddEndpointFilter(
     (context, next) =>
     {
         var celebrity =
@@ -40,23 +113,24 @@ add.AddEndpointFilter(
                 "celebrity",
                 "POST /Celebrities error, Celebrity is null"
             );
+
         if (celebrity.Surname == null || celebrity.Surname.Length < 2)
             throw new InvalidCelebrityException("POST /Celebrities error, Surname is wrong");
         return next(context);
     }
 );
 
-add.AddEndpointFilter(
+endpoint.AddEndpointFilter(
     (context, next) =>
     {
         var celebrity = context.GetArgument<Celebrity>(0);
-        if (repository.getCelebritiesBySurname(celebrity.Surname).Length > 0)
+        if (repository.hasSurname(celebrity.Surname))
             throw new InvalidCelebrityException("POST /Celebrities error, Surname is doubled");
         return next(context);
     }
 );
 
-add.AddEndpointFilter(
+endpoint.AddEndpointFilter(
     (context, next) =>
     {
         var celebrity = context.GetArgument<Celebrity>(0);
@@ -66,6 +140,8 @@ add.AddEndpointFilter(
         return next(context);
     }
 );
+
+// ---
 
 app.MapDelete(
     "/Celebrities/{id:int}",
@@ -120,13 +196,5 @@ app.Run();
 void Save()
 {
     if (repository.SaveChanges() <= 0)
-        throw new SaveException("/Celebrities error, SaveChanges() <= 0");
+        throw new SaveException("/Celebrities error, no changes saved");
 }
-
-IResult Problem(string title, string detail) =>
-    Results.Problem(
-        title: title,
-        detail: detail,
-        instance: app.Environment.EnvironmentName,
-        statusCode: 500
-    );

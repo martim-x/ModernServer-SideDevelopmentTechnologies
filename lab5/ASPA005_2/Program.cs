@@ -1,8 +1,19 @@
-using DAL004;
+using CelebrityExceptions;
+using CelebrityFilters;
+using DAL005;
 using Microsoft.AspNetCore.Diagnostics;
-using Validation;
 
-var app = WebApplication.CreateBuilder().Build();
+var builder = WebApplication.CreateBuilder();
+var app = builder.Build();
+
+IResult Problem(string title, string detail) =>
+    Results.Problem(
+        title: title,
+        detail: detail,
+        instance: app.Environment.EnvironmentName,
+        statusCode: 500
+    );
+
 using var repository = Repository.Create(Path.Combine(AppContext.BaseDirectory, "Celebrities"));
 
 app.UseExceptionHandler("/Celebrities/Error");
@@ -10,23 +21,26 @@ app.UseExceptionHandler("/Celebrities/Error");
 if (app.Environment.IsDevelopment())
     app.MapPost("/test/reset", () => repository.Reset());
 
+// --- Все фильтры работают с тем же репозиторием, что и обработчики.
 SurnameFilter.Repository = repository;
 PhotoExistFilter.Repository = repository;
 DeleteFilter.Repository = repository;
 PutFilter.Repository = repository;
 
-// П. 15: общий префикс маршрутов.
-var api = app.MapGroup("/Celebrities");
-api.MapGet("", () => repository.getAllCelebrities());
+// ---
 
-api.MapGet(
+var celebrityGroup = app.MapGroup("/Celebrities");
+celebrityGroup.MapGet("", () => repository.getAllCelebrities());
+
+celebrityGroup.MapGet(
     "/{id:int}",
     (int id) =>
         repository.getCelebrityById(id)
         ?? throw new FoundByIdException($"/Celebrities, Celebrity Id = {id}")
 );
 
-api.MapPost(
+celebrityGroup
+    .MapPost(
         "",
         (Celebrity? celebrity) =>
         {
@@ -41,7 +55,8 @@ api.MapPost(
     .AddEndpointFilter<SurnameFilter>()
     .AddEndpointFilter<PhotoExistFilter>();
 
-api.MapDelete(
+celebrityGroup
+    .MapDelete(
         "/{id:int}",
         (int id) =>
         {
@@ -53,7 +68,8 @@ api.MapDelete(
     )
     .AddEndpointFilter<DeleteFilter>();
 
-api.MapPut(
+celebrityGroup
+    .MapPut(
         "/{id:int}",
         (int id, Celebrity celebrity) =>
         {
@@ -65,6 +81,8 @@ api.MapPut(
         }
     )
     .AddEndpointFilter<PutFilter>();
+
+// ---
 
 app.MapFallback(
     (HttpContext ctx) => Results.NotFound(new { error = $"path {ctx.Request.Path} not supported" })
@@ -96,13 +114,5 @@ app.Run();
 void Save()
 {
     if (repository.SaveChanges() <= 0)
-        throw new SaveException("/Celebrities error, SaveChanges() <= 0");
+        throw new SaveException("/Celebrities error, no changes saved");
 }
-
-IResult Problem(string title, string detail) =>
-    Results.Problem(
-        title: title,
-        detail: detail,
-        instance: app.Environment.EnvironmentName,
-        statusCode: 500
-    );
